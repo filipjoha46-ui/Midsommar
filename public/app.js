@@ -14,7 +14,7 @@ async function api(path, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong."), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(data.error || "Något gick fel."), { status: res.status });
   return data;
 }
 
@@ -44,8 +44,8 @@ $("login-form").addEventListener("submit", async (e) => {
 // ---------- form ----------
 function yesNo(name) {
   return `<div class="choice">
-    <label><input type="radio" name="${name}" value="yes"><span>Yes</span></label>
-    <label><input type="radio" name="${name}" value="no"><span>No</span></label>
+    <label><input type="radio" name="${name}" value="yes"><span>Ja</span></label>
+    <label><input type="radio" name="${name}" value="no"><span>Nej</span></label>
   </div>`;
 }
 function radioValue(name) {
@@ -64,7 +64,7 @@ function buildForm() {
   $("items").innerHTML = config.items
     .map(
       (i) => `<div class="question item-q hidden">
-        <div class="q">Do you want to attend the ${escapeHtml(i.label)}? <span class="price">${i.price} kr</span></div>
+        <div class="q">${escapeHtml(i.question || i.label)} <span class="price">${i.price} kr</span></div>
         ${yesNo("item-" + i.id)}
       </div>`
     )
@@ -115,13 +115,13 @@ $("reg-form").addEventListener("submit", async (e) => {
     package: isEligible() ? radioValue("package") === true : false,
     items: {},
   };
-  if (!body.name) return (err.textContent = "Please enter your name.");
-  if (!body.connection) return (err.textContent = "Please choose who you are connected to.");
-  if (isEligible() && radioValue("package") === null) return (err.textContent = "Please answer whether you want the package.");
+  if (!body.name) return (err.textContent = "Skriv ditt namn.");
+  if (!body.connection) return (err.textContent = "Välj vem du är kopplad till.");
+  if (isEligible() && radioValue("package") === null) return (err.textContent = "Svara om du vill ha midsommarpaketet.");
   if (!body.package) {
     for (const i of config.items) {
       const v = radioValue("item-" + i.id);
-      if (v === null) return (err.textContent = `Please answer yes or no for ${i.label}.`);
+      if (v === null) return (err.textContent = `Svara ja eller nej på ${i.label}.`);
       body.items[i.id] = v;
     }
   }
@@ -144,14 +144,14 @@ function showReceipt(reg) {
   for (const i of config.items) labels[i.id] = i.label;
   const what = reg.package
     ? `${config.package.label}: ${reg.activities.map((a) => labels[a]).join(", ")}`
-    : reg.activities.map((a) => labels[a]).join(", ") || "No paid activities";
+    : reg.activities.map((a) => labels[a]).join(", ") || "Inga betalda aktiviteter";
 
   $("receipt").innerHTML = `
-    <dt>Name</dt><dd>${escapeHtml(reg.name)}</dd>
-    <dt>Connected to</dt><dd>${escapeHtml(reg.connection)}</dd>
-    <dt>Attending</dt><dd>${escapeHtml(what)}</dd>
-    <dt>To pay</dt><dd>${reg.total} kr</dd>
-    <dt>Payment reference</dt><dd>${escapeHtml(reg.ref)} ${escapeHtml(reg.name)}</dd>`;
+    <dt>Namn</dt><dd>${escapeHtml(reg.name)}</dd>
+    <dt>Kopplad till</dt><dd>${escapeHtml(reg.connection)}</dd>
+    <dt>Du är anmäld till</dt><dd>${escapeHtml(what)}</dd>
+    <dt>Att betala</dt><dd>${reg.total} kr</dd>
+    <dt>Betalningsreferens</dt><dd>${escapeHtml(reg.ref)} ${escapeHtml(reg.name)}</dd>`;
   $("payment").classList.toggle("hidden", !config.paymentInfo || reg.total === 0);
   $("payment-info").textContent = config.paymentInfo;
   show("done");

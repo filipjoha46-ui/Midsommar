@@ -12,7 +12,7 @@ async function api(path, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
   const out = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(out.error || "Something went wrong."), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(out.error || "Något gick fel."), { status: res.status });
   return out;
 }
 
@@ -26,7 +26,7 @@ async function load() {
   } catch (e) {
     $("dash").classList.add("hidden");
     $("login").classList.remove("hidden");
-    if (e.status === 403) $("login-error").textContent = "You are logged in as a guest. Enter the admin code.";
+    if (e.status === 403) $("login-error").textContent = "Du är inloggad som gäst. Ange arrangörskoden.";
     return;
   }
   $("login").classList.add("hidden");
@@ -39,7 +39,7 @@ $("login-form").addEventListener("submit", async (e) => {
   $("login-error").textContent = "";
   try {
     const { role } = await api("/api/login", { method: "POST", body: { code: $("code").value } });
-    if (role !== "admin") return ($("login-error").textContent = "That is the guest code, not the admin code.");
+    if (role !== "admin") return ($("login-error").textContent = "Det där är gästkoden, inte arrangörskoden.");
     load();
   } catch (err) {
     $("login-error").textContent = err.message;
@@ -56,11 +56,11 @@ function bars(entries) {
 function render() {
   const s = data.summary;
   $("stats").innerHTML = [
-    [s.people, "People signed up"],
-    [s.packages, "Packages"],
-    [`${s.total} kr`, "Total to collect"],
-    [`${s.paid} kr`, "Paid"],
-    [`${s.unpaid} kr`, "Not yet paid"],
+    [s.people, "Anmälda"],
+    [s.packages, "Paket"],
+    [`${s.total} kr`, "Totalt att få in"],
+    [`${s.paid} kr`, "Betalt"],
+    [`${s.unpaid} kr`, "Ej betalt"],
   ]
     .map(([n, l]) => `<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`)
     .join("");
@@ -102,14 +102,14 @@ function renderRows() {
       <td>${esc(r.ref)}</td>
       <td>${esc(r.name)}</td>
       <td>${esc(r.connection)}</td>
-      <td>${r.package ? '<span class="tag pkg">Package</span>' : ""}${r.activities.map((a) => `<span class="tag">${esc(labels[a] || a)}</span>`).join("") || '<span class="hint">—</span>'}</td>
+      <td>${r.package ? '<span class="tag pkg">Paket</span>' : ""}${r.activities.map((a) => `<span class="tag">${esc(labels[a] || a)}</span>`).join("") || '<span class="hint">—</span>'}</td>
       <td class="num">${r.total} kr</td>
-      <td><button class="small secondary" data-paid="${r.id}">${r.paid ? '<span class="paid-yes">✓ Paid</span>' : '<span class="paid-no">Unpaid</span>'}</button></td>
+      <td><button class="small secondary" data-paid="${r.id}">${r.paid ? '<span class="paid-yes">✓ Betalt</span>' : '<span class="paid-no">Ej betalt</span>'}</button></td>
       <td>${esc(r.contact)}${r.contact && r.comment ? "<br>" : ""}<span class="hint">${esc(r.comment)}</span></td>
-      <td><button class="small danger" data-delete="${r.id}" title="Delete">✕</button></td>
+      <td><button class="small danger" data-delete="${r.id}" title="Ta bort">✕</button></td>
     </tr>`
       )
-      .join("") || `<tr><td colspan="8" class="hint">No registrations${data.registrations.length ? " match the filter" : " yet"}.</td></tr>`;
+      .join("") || `<tr><td colspan="8" class="hint">${data.registrations.length ? "Inga anmälningar matchar filtret" : "Inga anmälningar än"}.</td></tr>`;
 }
 
 $("rows").addEventListener("click", async (e) => {
@@ -122,7 +122,7 @@ $("rows").addEventListener("click", async (e) => {
       await load();
     } else if (delBtn) {
       const r = data.registrations.find((x) => x.id === delBtn.dataset.delete);
-      if (!confirm(`Delete the registration for ${r.name}?`)) return;
+      if (!confirm(`Ta bort anmälan för ${r.name}?`)) return;
       await api(`/api/admin/registrations/${r.id}`, { method: "DELETE" });
       await load();
     }

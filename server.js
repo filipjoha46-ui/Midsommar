@@ -92,7 +92,7 @@ function isEligible(connection) {
 // Returns { choices: [ids], total } or throws a user-facing error string
 function priceRegistration(body) {
   const connection = String(body.connection || "");
-  if (!config.connections.includes(connection)) throw "Please choose who you are connected to.";
+  if (!config.connections.includes(connection)) throw "Välj vem du är kopplad till.";
   const eligible = isEligible(connection);
   const takesPackage = eligible && body.package === true;
   if (takesPackage) {
@@ -106,7 +106,7 @@ function priceRegistration(body) {
   let total = 0;
   for (const item of config.items) {
     const answer = body.items ? body.items[item.id] : undefined;
-    if (answer !== true && answer !== false) throw `Please answer yes or no for "${item.label}".`;
+    if (answer !== true && answer !== false) throw `Svara ja eller nej på "${item.label}".`;
     if (answer) {
       activities.push(item.id);
       total += item.price;
@@ -135,7 +135,7 @@ function readJson(req) {
     req.on("data", (chunk) => {
       raw += chunk;
       if (raw.length > 20000) {
-        reject("Request too large");
+        reject("För stor förfrågan");
         req.destroy();
       }
     });
@@ -182,9 +182,9 @@ function csv() {
   const labels = summary().activityLabels;
   const ids = Object.keys(labels);
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = [["Name", "Connected to", "Package", ...ids.map((i) => labels[i]), "Total (kr)", "Paid", "Contact", "Comment", "Registered"]];
+  const rows = [["Namn", "Kopplad till", "Paket", ...ids.map((i) => labels[i]), "Summa (kr)", "Betalt", "Kontakt", "Kommentar", "Anmäld"]];
   for (const r of registrations) {
-    rows.push([r.name, r.connection, r.package ? "Yes" : "No", ...ids.map((i) => (r.activities.includes(i) ? "Yes" : "")), r.total, r.paid ? "Yes" : "No", r.contact, r.comment, r.createdAt]);
+    rows.push([r.name, r.connection, r.package ? "Ja" : "Nej", ...ids.map((i) => (r.activities.includes(i) ? "Ja" : "")), r.total, r.paid ? "Ja" : "Nej", r.contact, r.comment, r.createdAt]);
   }
   return "﻿" + rows.map((row) => row.map(esc).join(";")).join("\r\n");
 }
@@ -195,7 +195,7 @@ const server = http.createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (p === "/api/login" && req.method === "POST") {
-      if (tooManyAttempts(req)) return send(res, 429, { error: "Too many attempts. Try again later." });
+      if (tooManyAttempts(req)) return send(res, 429, { error: "För många försök. Försök igen senare." });
       const { code } = await readJson(req);
       if (codeMatches(code, ADMIN_CODE)) {
         setCookie(res, "mid_admin", sign("admin"), req);
@@ -205,12 +205,12 @@ const server = http.createServer(async (req, res) => {
         setCookie(res, "mid_guest", sign("guest"), req);
         return send(res, 200, { role: "guest" });
       }
-      return send(res, 401, { error: "Wrong code." });
+      return send(res, 401, { error: "Fel kod." });
     }
 
     if (p.startsWith("/api/")) {
       const who = role(req);
-      if (!who) return send(res, 401, { error: "Enter the event code first." });
+      if (!who) return send(res, 401, { error: "Ange koden först." });
 
       if (p === "/api/config" && req.method === "GET") {
         return send(res, 200, { ...config, paymentInfo: PAYMENT_INFO, role: who });
@@ -219,7 +219,7 @@ const server = http.createServer(async (req, res) => {
       if (p === "/api/registrations" && req.method === "POST") {
         const body = await readJson(req);
         const name = clean(body.name, 100);
-        if (!name) return send(res, 400, { error: "Please enter your name." });
+        if (!name) return send(res, 400, { error: "Skriv ditt namn." });
         let priced;
         try {
           priced = priceRegistration(body);
@@ -242,7 +242,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 201, reg);
       }
 
-      if (who !== "admin") return send(res, 403, { error: "Admin only." });
+      if (who !== "admin") return send(res, 403, { error: "Endast för arrangörer." });
 
       if (p === "/api/admin/registrations" && req.method === "GET") {
         return send(res, 200, { registrations, summary: summary() });
@@ -250,7 +250,7 @@ const server = http.createServer(async (req, res) => {
       if (p === "/api/admin/export.csv" && req.method === "GET") {
         res.writeHead(200, {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="midsummer-registrations.csv"',
+          "Content-Disposition": 'attachment; filename="midsommar-anmalningar.csv"',
         });
         return res.end(csv());
       }
@@ -277,8 +277,8 @@ const server = http.createServer(async (req, res) => {
     send(res, 405, "Method not allowed");
   } catch (err) {
     console.error(err);
-    send(res, 400, { error: typeof err === "string" ? err : "Something went wrong." });
+    send(res, 400, { error: typeof err === "string" ? err : "Något gick fel." });
   }
 });
 
-server.listen(PORT, () => console.log(`Midsummer sign-up running on http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Midsommar-anmälan körs on http://localhost:${PORT}`));

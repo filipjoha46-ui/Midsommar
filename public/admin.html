@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Midsummer – overview</title>
+  <title>Midsommar – översikt</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <h1>🌼 Midsummer overview</h1>
-    <p>Who's coming, to what, and who has paid</p>
+  <header class="hero small" style="--hero: url('/images/hage.jpg')">
+    <div class="hero-text">
+      <h1>Midsommar – översikt</h1>
+      <p>Vilka som kommer, till vad, och vilka som har betalat</p>
+    </div>
   </header>
 
   <main class="wide">
     <section id="login" class="card hidden" style="max-width:480px;margin:0 auto">
-      <h2>Admin login</h2>
+      <h2>Logga in som arrangör</h2>
       <form id="login-form">
-        <label class="field" for="code">Admin code</label>
+        <label class="field" for="code">Arrangörskod</label>
         <input id="code" type="password" autocomplete="off" required>
-        <div class="actions"><button type="submit">Log in</button></div>
+        <div class="actions"><button type="submit">Logga in</button></div>
         <div class="error" id="login-error"></div>
       </form>
     </section>
@@ -27,34 +29,34 @@
       <div class="stats" id="stats"></div>
 
       <div class="two-col">
-        <section class="card"><h2>Per activity</h2><div id="per-activity"></div></section>
-        <section class="card"><h2>Per connection</h2><div id="per-connection"></div></section>
+        <section class="card"><h2>Per aktivitet</h2><div id="per-activity"></div></section>
+        <section class="card"><h2>Per koppling</h2><div id="per-connection"></div></section>
       </div>
 
       <section class="card">
-        <h2>Registrations</h2>
+        <h2>Anmälningar</h2>
         <div class="toolbar">
-          <input id="search" type="text" placeholder="Search name…">
-          <select id="filter-connection"><option value="">All connections</option></select>
-          <select id="filter-activity"><option value="">All activities</option></select>
+          <input id="search" type="text" placeholder="Sök namn…">
+          <select id="filter-connection"><option value="">Alla kopplingar</option></select>
+          <select id="filter-activity"><option value="">Alla aktiviteter</option></select>
           <select id="filter-paid">
-            <option value="">Paid & unpaid</option>
-            <option value="no">Unpaid only</option>
-            <option value="yes">Paid only</option>
+            <option value="">Betalt & ej betalt</option>
+            <option value="no">Bara ej betalt</option>
+            <option value="yes">Bara betalt</option>
           </select>
-          <a href="/api/admin/export.csv"><button class="secondary" type="button">Export to Excel (CSV)</button></a>
+          <a href="/api/admin/export.csv"><button class="secondary" type="button">Exportera till Excel (CSV)</button></a>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th data-sort="ref">Ref</th>
-                <th data-sort="name">Name</th>
-                <th data-sort="connection">Connected to</th>
-                <th>Attending</th>
-                <th data-sort="total" class="num">Total</th>
-                <th data-sort="paid">Paid</th>
-                <th>Contact / comment</th>
+                <th data-sort="name">Namn</th>
+                <th data-sort="connection">Kopplad till</th>
+                <th>Anmäld till</th>
+                <th data-sort="total" class="num">Summa</th>
+                <th data-sort="paid">Betalt</th>
+                <th>Kontakt / kommentar</th>
                 <th></th>
               </tr>
             </thead>

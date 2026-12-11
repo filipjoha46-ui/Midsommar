@@ -1,80 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Midsummer – sign up</title>
+  <title>Midsommar – anmälan</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <h1>🌼 Midsummer 🌼</h1>
-    <p>Sign up for the celebration</p>
+  <header class="hero" style="--hero: url('/images/hage.jpg')">
+    <div class="hero-text">
+      <p class="eyebrow">Välkommen till</p>
+      <h1>Midsommar</h1>
+      <p>Lunch under träden, logdans, BBQ och frukost dagen efter.<br>Anmäl dig här.</p>
+    </div>
   </header>
 
   <main>
-    <!-- Step 1: event code -->
+    <!-- Steg 1: kod -->
     <section id="login" class="card hidden">
-      <h2>This is a private event</h2>
+      <h2>Det här är en privat fest</h2>
+      <p class="hint">Skriv in koden du fått i inbjudan.</p>
       <form id="login-form">
-        <label class="field" for="code">Event code</label>
+        <label class="field" for="code">Kod</label>
         <input id="code" type="password" autocomplete="off" required>
-        <div class="actions"><button type="submit">Continue</button></div>
+        <div class="actions"><button type="submit">Fortsätt</button></div>
         <div class="error" id="login-error"></div>
       </form>
     </section>
 
-    <!-- Step 2: registration -->
+    <!-- Steg 2: anmälan -->
     <section id="register" class="card hidden">
-      <h2>Your registration</h2>
-      <p class="hint">Register one person at a time. You can add more people afterwards.</p>
+      <h2>Din anmälan</h2>
+      <p class="hint">Anmäl en person i taget. Du kan lägga till fler efteråt.</p>
       <form id="reg-form" novalidate>
-        <label class="field" for="name">Full name</label>
+        <label class="field" for="name">För- och efternamn</label>
         <input id="name" type="text" autocomplete="name" required>
 
-        <label class="field" for="connection">Who are you connected to?</label>
+        <label class="field" for="connection">Vem är du kopplad till?</label>
         <select id="connection" required>
-          <option value="">Choose…</option>
+          <option value="">Välj…</option>
         </select>
 
         <div id="package-q" class="question hidden">
-          <div class="q">Do you want the Midsummer package? <span class="price" id="package-price"></span></div>
+          <div class="q">Vill du ha midsommarpaketet? <span class="price" id="package-price"></span></div>
           <ul class="includes" id="package-includes"></ul>
           <div class="choice">
-            <label><input type="radio" name="package" value="yes"><span>Yes</span></label>
-            <label><input type="radio" name="package" value="no"><span>No</span></label>
+            <label><input type="radio" name="package" value="yes"><span>Ja</span></label>
+            <label><input type="radio" name="package" value="no"><span>Nej</span></label>
           </div>
         </div>
 
         <div id="items"></div>
 
         <div id="extra" class="hidden">
-          <label class="field" for="contact">Phone or e-mail <span class="hint">(optional)</span></label>
+          <label class="field" for="contact">Telefon eller e-post <span class="hint">(valfritt)</span></label>
           <input id="contact" type="text" autocomplete="tel">
-          <label class="field" for="comment">Allergies or comments <span class="hint">(optional)</span></label>
+          <label class="field" for="comment">Allergier eller övrigt <span class="hint">(valfritt)</span></label>
           <textarea id="comment"></textarea>
 
-          <div class="total"><span>To pay</span><span class="price" id="total">0 kr</span></div>
+          <div class="total"><span>Att betala</span><span class="price" id="total">0 kr</span></div>
         </div>
 
-        <div class="actions"><button type="submit" id="submit">Sign up</button></div>
+        <div class="actions"><button type="submit" id="submit">Anmäl mig</button></div>
         <div class="error" id="reg-error"></div>
       </form>
     </section>
 
-    <!-- Step 3: confirmation -->
+    <!-- Steg 3: bekräftelse -->
     <section id="done" class="card hidden">
-      <h2>Thank you – you're signed up! 🎉</h2>
+      <h2>Tack – du är anmäld! 🌼</h2>
       <dl class="receipt" id="receipt"></dl>
       <div id="payment" class="hidden">
-        <h3>How to pay</h3>
+        <h3>Så betalar du</h3>
         <p id="payment-info"></p>
       </div>
-      <p class="hint">You don't need to pay now – you can pay later. Please include your reference when paying.</p>
+      <p class="hint">Du behöver inte betala nu – det går bra att betala senare. Ange din referens när du betalar.</p>
       <div class="actions">
-        <button id="another">Register another person</button>
+        <button id="another">Anmäl en person till</button>
       </div>
     </section>
+
+    <div class="photos">
+      <img src="/images/langbord.jpg" alt="Långbord med gäster under stora träd">
+      <img src="/images/traktor.jpg" alt="Traktor med släp fullt av festklädda gäster">
+    </div>
   </main>
 
   <script src="/app.js"></script>

@@ -1,6 +1,6 @@
 # Midsummer sign-up
 
-A small website where guests sign up for our private midsummer event, choose what they want to attend, and see what they owe (to pay later). Organisers get an overview page with headcounts, who is going to what, and who has paid.
+A small Swedish-language website where guests sign up for our private midsummer event, choose what they want to attend, and see what they owe (to pay later). Organisers get an overview page with headcounts, who is going to what, and who has paid.
 
 ## How it works
 
