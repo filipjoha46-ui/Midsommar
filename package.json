@@ -1,13 +1,9 @@
 {
   "name": "midsommar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Sign-up site for our private midsummer event",
-  "main": "server.js",
+  "description": "Sign-up site for Midsommar på Rostorp (GitHub Pages + Google Apps Script)",
   "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=18"
+    "dev": "node tools/dev-server.js"
   }
 }

@@ -5,28 +5,17 @@ let data = null;
 let sortKey = "ref";
 let sortDir = 1;
 
-async function api(path, options = {}) {
-  const res = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json" },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(out.error || "Något gick fel."), { status: res.status });
-  return out;
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
+const esc = escapeHtml;
 
 async function load() {
   try {
-    data = await api("/api/admin/registrations");
+    if (!config) await loadConfig();
+    if (!getToken()) throw Object.assign(new Error(""), { status: 401 });
+    data = await api("list");
   } catch (e) {
     $("dash").classList.add("hidden");
     $("login").classList.remove("hidden");
-    if (e.status === 403) $("login-error").textContent = "Du är inloggad som gäst. Ange arrangörskoden.";
+    $("login-error").textContent = e.status === 403 ? "Du är inloggad som gäst. Ange arrangörskoden." : e.status === 401 ? "" : e.message;
     return;
   }
   $("login").classList.add("hidden");
@@ -38,7 +27,7 @@ $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("login-error").textContent = "";
   try {
-    const { role } = await api("/api/login", { method: "POST", body: { code: $("code").value } });
+    const role = await login($("code").value);
     if (role !== "admin") return ($("login-error").textContent = "Det där är gästkoden, inte arrangörskoden.");
     load();
   } catch (err) {
@@ -119,12 +108,13 @@ $("rows").addEventListener("click", async (e) => {
   try {
     if (paidBtn) {
       const r = data.registrations.find((x) => x.id === paidBtn.dataset.paid);
-      await api(`/api/admin/registrations/${r.id}`, { method: "PATCH", body: { paid: !r.paid } });
+      paidBtn.disabled = true;
+      await api("setPaid", { ref: r.ref, paid: !r.paid });
       await load();
     } else if (delBtn) {
       const r = data.registrations.find((x) => x.id === delBtn.dataset.delete);
       if (!confirm(`Ta bort anmälan ${r.ref} (${r.name})?`)) return;
-      await api(`/api/admin/registrations/${r.id}`, { method: "DELETE" });
+      await api("delete", { ref: r.ref });
       await load();
     }
   } catch (err) {
@@ -142,5 +132,25 @@ document.querySelectorAll("th[data-sort]").forEach((th) =>
     renderRows();
   })
 );
+
+// Excel-friendly CSV, one row per person
+$("export").addEventListener("click", () => {
+  if (!data) return;
+  const labels = data.summary.activityLabels;
+  const ids = Object.keys(labels);
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Ref", "Namn", "Kopplad till", "Paket", ...ids.map((i) => labels[i]), "Pris per person (kr)", "Gruppens summa (kr)", "Betalt", "Kontakt", "Kommentar", "Anmäld"]];
+  for (const r of data.registrations) {
+    for (const person of r.people || [r.name]) {
+      rows.push([r.ref, person, r.connection, r.package ? "Ja" : "Nej", ...ids.map((i) => (r.activities.includes(i) ? "Ja" : "")), r.perPerson, r.total, r.paid ? "Ja" : "Nej", r.contact, r.comment, r.createdAt]);
+    }
+  }
+  const csv = "\uFEFF" + rows.map((row) => row.map(cell).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "midsommar-anmalningar.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 load();

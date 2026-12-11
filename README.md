@@ -1,55 +1,60 @@
-# Midsummer sign-up
+# Midsommar på Rostorp – anmälan
 
-A small Swedish-language website where guests sign up for our private midsummer event, choose what they want to attend, and see what they owe (to pay later). Organisers get an overview page with headcounts, who is going to what, and who has paid.
+En sida där gästerna anmäler sig till midsommarfirandet, väljer vad de vill vara med på och får en bekräftelse på e-post med vad de ska betala via Swish.
 
-## How it works
+- **Sidan** ligger på GitHub Pages: <https://filipjoha46-ui.github.io/Midsommar/>
+- **Arrangörsvyn**: <https://filipjoha46-ui.github.io/Midsommar/admin.html>
+- **Anmälningarna** sparas i ett Google Kalkylark som du äger, via ett litet Google Apps Script som också kontrollerar koden och skickar bekräftelsemejlen från ditt Gmail-konto.
 
-**Guests** (`/`): the page shows the Rostorp logo. After the code they see a description of the event, and once they choose who they are connected to, the program for that group (set in `config.js` under `programs`).
-1. Enter the event code (the event is private).
-2. Enter their name and choose **who they are connected to**.
-3. The next questions depend on that choice:
-   - **Connected to Elias, Filip, Gustav, Emma or Viktor:** registered for the **Midsummer package, 350 kr per person** (midsummer lunch, grillkväll, log dance and breakfast). That is their only option.
-   - **Everyone else:** *Log dance 130 kr* (yes/no) and *BBQ 50 kr* (yes/no).
-4. Optional phone/e-mail and allergies/comments.
-5. They see the total and a payment reference (e.g. `M1004`). Payment is done later.
+## Så fungerar det
 
-**Organisers** (`/admin`, log in with the admin code)
-- Number of people, packages, money to collect / paid / unpaid
-- Headcount per activity (package guests count for lunch, BBQ, log dance and breakfast)
-- Headcount per connection
-- List of everyone with search and filters; click **Unpaid/Paid** to mark payment; ✕ to delete
-- Export to CSV (opens in Excel)
+**Gästerna**
+1. Skriver in koden (firandet är privat).
+2. Läser om firandet, väljer hur många de anmäler och skriver ett namn per person.
+3. Väljer vem de är kopplade till. Det styr resten:
+   - **Elias, Filip, Gustav, Emma, Viktor:** bara midsommarpaketet, 350 kr per person (midsommarlunch, grillkväll, logdans, frukost).
+   - **Alla andra:** svarar ja/nej på logdans (130 kr) och grillkväll (50 kr).
+4. Skriver e-post (obligatoriskt), telefon och allergier (valfritt).
+5. Ser vad de ska betala, en Swish-knapp och sitt program, och får samma sak i ett bekräftelsemejl.
 
-## Run it
+**Arrangörerna** (arrangörskoden, sidan `admin.html`)
+- Antal personer, paket, pengar totalt/betalt/obetalt
+- Antal per aktivitet och per koppling
+- Lista med sök och filter, klicka "Ej betalt" för att markera betalning, ✕ för att ta bort
+- Export till Excel, och allt finns dessutom direkt i kalkylarket
 
-Requires Node.js 18 or newer. No dependencies to install.
+## Installation (en gång, ca 5 minuter)
+
+1. **Skapa kalkylarket.** Gå till <https://sheets.new> och döp arket till t.ex. "Midsommar anmälningar".
+2. **Öppna skriptet.** I kalkylarket: *Tillägg → Apps Script*.
+3. **Klistra in koden.** Ta bort allt som står i `Code.gs` och klistra in innehållet från [`google-apps-script/Code.gs`](google-apps-script/Code.gs).
+4. **Välj koder.** Byt `BYT-MIG` och `BYT-MIG-ADMIN` högst upp mot gästkoden och arrangörskoden. Skriv dem bara där, i Google – inte här på GitHub, eftersom repot är offentligt. Spara (diskett-ikonen).
+5. **Godkänn.** Välj funktionen `setup` i listan överst och klicka *Kör*. Google frågar om behörighet: välj ditt konto → *Avancerat* → *Gå till … (osäkert)* → *Tillåt*. (Varningen kommer för att skriptet är ditt eget och inte granskat av Google.) Fliken "Anmälningar" skapas.
+6. **Driftsätt.** *Driftsätt → Ny driftsättning* → kugghjulet → *Webbapp*.
+   - Kör som: **Jag**
+   - Vem har åtkomst: **Alla**
+   - Klicka *Driftsätt* och kopiera **webbappens URL** (slutar på `/exec`).
+7. **Koppla ihop.** Klistra in URL:en som `apiUrl` i [`config.json`](config.json) (eller skicka den till Claude). När ändringen ligger på GitHub är anmälan öppen.
+
+**Ändrar du något i `Code.gs` senare** (t.ex. koderna): spara, och gör sedan *Driftsätt → Hantera driftsättningar → penna → Version: Ny version → Driftsätt*. URL:en är densamma.
+
+## Ändra innehåll
+
+Allt som visas – program per grupp, beskrivning, priser, personer, Swish-nummer – står i [`config.json`](config.json). Google-skriptet läser samma fil, så priserna stämmer alltid överens. Ändringar syns inom 5 minuter.
+
+## Bra att veta
+
+- Mejlen skickas från Google-kontot som driftsatte skriptet. Ett vanligt Gmail-konto kan skicka cirka 100 mejl per dag.
+- Svarar en gäst på bekräftelsemejlet hamnar svaret i den inkorgen.
+- Repot är offentligt: program, priser och listan med namn går att läsa på GitHub. Koderna och anmälningarna ligger bara hos Google.
+- Swish-knappen öppnar Swish-appen med nummer, belopp och meddelande ifyllt (fungerar på mobilen). Numret visas också så att man kan swisha manuellt.
+
+## Testa lokalt
+
+Kräver Node.js 18 eller senare, inga paket behövs:
 
 ```bash
-EVENT_CODE=your-guest-code ADMIN_CODE=your-admin-code npm start
+npm run dev
 ```
 
-Then open http://localhost:3000.
-
-### Settings (environment variables)
-
-| Variable | What it is |
-|---|---|
-| `EVENT_CODE` | Code guests need to sign up (not case-sensitive) |
-| `ADMIN_CODE` | Code for the overview page. Keep it different from `EVENT_CODE` |
-| `PAYMENT_INFO` | Optional extra payment note shown under the Swish box |
-| `SESSION_SECRET` | Any long random string; keeps people logged in across restarts |
-| `DATA_DIR` | Folder where registrations are saved (default `./data`) |
-| `PORT` | Port to listen on (default 3000) |
-
-People, program, activities, prices and the Swish number are in `config.js`.
-
-Guests choose how many people they register (1–15) and enter one name each; the answers apply to the whole group. After sending, a **Swish button** opens the Swish app with number, amount and message (the reference) filled in, with the number shown for manual payment as a fallback.
-
-## Putting it online
-
-Registrations are saved to `DATA_DIR/registrations.json`, so the host needs **persistent storage**:
-
-- **Railway / Fly.io / Render (paid tier):** deploy this repository (a `Dockerfile` is included), attach a volume mounted at `/data`, and set the variables above.
-- **Any small VPS:** `npm start` behind a reverse proxy with HTTPS.
-
-Back up by downloading the CSV from the overview page.
+Öppna <http://localhost:3000> (gästkod `sommar`, arrangörskod `admin`). Testservern kör det riktiga `Code.gs` med ett låtsaskalkylark i minnet, och mejlen sparas som filer i `tools/outbox/`.

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Midsommar på Rostorp – översikt</title>
-  <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero small" style="--hero: url('/images/hage.jpg')">
+  <header class="hero small" style="--hero: url('images/hage.jpg')">
     <div class="hero-text">
-      <img class="logo" src="/images/logo-badge.png" alt="" width="72" height="72">
+      <img class="logo" src="images/logo-badge.png" alt="" width="72" height="72">
       <h1>Midsommar på Rostorp – översikt</h1>
       <p>Vilka som kommer, till vad, och vilka som har betalat</p>
     </div>
@@ -46,7 +46,7 @@
             <option value="no">Bara ej betalt</option>
             <option value="yes">Bara betalt</option>
           </select>
-          <a href="/api/admin/export.csv"><button class="secondary" type="button">Exportera till Excel (CSV)</button></a>
+          <button class="secondary" type="button" id="export">Exportera till Excel (CSV)</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -69,6 +69,7 @@
     </div>
   </main>
 
-  <script src="/admin.js"></script>
+  <script src="api.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>

@@ -170,3 +170,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 /* Om festen */
 .about p { margin: 0 0 10px; font-size: 1.05rem; }
 .about p:last-child { margin-bottom: 0; }
+
+.email-note { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: #f1f7ef; }
+.email-note:empty { display: none; }
+.email-note.warn { background: #fdecea; color: var(--danger); }

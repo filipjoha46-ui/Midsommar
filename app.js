@@ -1,7 +1,6 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-let config = null;
 
 function show(id) {
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", s !== id);
@@ -36,38 +35,47 @@ function renderProgram(connection) {
     .join("");
 }
 
-async function api(path, options = {}) {
-  const res = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json" },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || "Något gick fel."), { status: res.status });
-  return data;
-}
-
 async function start() {
   try {
-    config = await api("/api/config");
-    buildForm();
-    renderDescription();
-    show("register");
+    await loadConfig();
   } catch (e) {
-    show("login");
-    $("code").focus();
+    $("login-error").textContent = e.message;
+    return show("login");
   }
+  if (!config.apiUrl) $("login-error").textContent = "Anmälan är inte öppnad än.";
+  let role = null;
+  if (getToken()) {
+    try {
+      role = (await api("me")).role;
+    } catch {
+      role = null;
+    }
+  }
+  if (!role) {
+    show("login");
+    return $("code").focus();
+  }
+  showForm();
+}
+
+function showForm() {
+  buildForm();
+  renderDescription();
+  show("register");
 }
 
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("login-error").textContent = "";
   try {
-    const { role } = await api("/api/login", { method: "POST", body: { code: $("code").value } });
-    if (role === "admin") return (location.href = "/admin");
-    await start();
+    $("login-form").querySelector("button").disabled = true;
+    const role = await login($("code").value);
+    if (role === "admin") return (location.href = "admin.html");
+    showForm();
   } catch (err) {
     $("login-error").textContent = err.message;
+  } finally {
+    $("login-form").querySelector("button").disabled = false;
   }
 });
 
@@ -169,13 +177,15 @@ $("reg-form").addEventListener("submit", async (e) => {
   const body = {
     people: [...$("names").querySelectorAll("input")].map((i) => i.value.trim()),
     connection: $("connection").value,
-    contact: $("contact").value,
+    email: $("email").value.trim(),
+    phone: $("phone").value,
     comment: $("comment").value,
     package: isEligible(),
     items: {},
   };
   if (body.people.some((n) => !n)) return (err.textContent = body.people.length > 1 ? "Skriv ett namn för varje person." : "Skriv ditt namn.");
   if (!body.connection) return (err.textContent = "Välj vem du är kopplad till.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return (err.textContent = "Skriv en giltig e-postadress så att vi kan skicka en bekräftelse.");
   if (!body.package) {
     for (const i of config.items) {
       const v = radioValue("item-" + i.id);
@@ -186,13 +196,15 @@ $("reg-form").addEventListener("submit", async (e) => {
 
   $("submit").disabled = true;
   try {
-    const reg = await api("/api/registrations", { method: "POST", body });
+    $("submit").textContent = "Skickar…";
+    const reg = await api("register", body);
     showReceipt(reg);
   } catch (ex) {
     if (ex.status === 401) return show("login");
     err.textContent = ex.message;
   } finally {
     $("submit").disabled = false;
+    $("submit").textContent = "Skicka anmälan";
   }
 });
 
@@ -213,6 +225,10 @@ function showReceipt(reg) {
     <dt>${several ? "Ni är anmälda till" : "Du är anmäld till"}</dt><dd>${escapeHtml(what)}</dd>
     <dt>Att betala</dt><dd>${several ? `${people.length} × ${reg.perPerson} kr = ` : ""}${reg.total} kr</dd>
     <dt>Referens</dt><dd>${escapeHtml(reg.ref)}</dd>`;
+  $("email-note").textContent = reg.emailSent
+    ? `Vi har skickat en bekräftelse till ${reg.email}. Hittar du den inte? Titta i skräpposten.`
+    : `Anmälan är sparad, men bekräftelsemejlet till ${reg.email} gick inte att skicka. Spara referensen ovan.`;
+  $("email-note").classList.toggle("warn", !reg.emailSent);
 
   const message = swishMessage(reg);
   const swish = config.swish || {};
@@ -270,8 +286,5 @@ $("another").addEventListener("click", () => {
   $("count").focus();
 });
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
 
 start();

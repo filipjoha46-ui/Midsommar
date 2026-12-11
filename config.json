@@ -1,0 +1,202 @@
+{
+  "_info": "Inställningar för firandet. Läses både av sidan och av Google-skriptet. apiUrl är länken från Google Apps Script (Driftsätt > Webbapp).",
+  "apiUrl": "",
+  "eventName": "Midsommar på Rostorp",
+  "venue": "Rostorps Gård, Vimmerby",
+  "since": "Sedan 1977",
+  "description": [
+    "Sedan 1977 firas midsommar på Rostorps Gård i Vimmerby. Familj, vänner och grannar samlas för att fira sommaren på riktigt gammaldags vis.",
+    "Vi plockar blommor och binder kransar, dansar kring midsommarstången, grillar tillsammans på kvällen och avslutar med logdans. Välkommen att fira med oss!"
+  ],
+  "programIntro": "Tidsschemat är en uppskattning och alla sällskap är välkomna att delta på alla aktiviteter.",
+  "programs": [
+    {
+      "connections": [
+        "Filip",
+        "Gustav",
+        "Viktor",
+        "Emma"
+      ],
+      "days": [
+        {
+          "day": "Fredag 21 juni",
+          "events": [
+            {
+              "time": "10.00",
+              "what": "Plocka blommor och binda krans",
+              "where": "Sommargården"
+            },
+            {
+              "time": "12.00",
+              "what": "Midsommarlunch",
+              "where": "Egen plats"
+            },
+            {
+              "time": "13.30",
+              "what": "Transport till midsommarstången och dansen",
+              "where": "Sommargården"
+            },
+            {
+              "time": "15.30",
+              "what": "Fika",
+              "where": "Sommargården"
+            },
+            {
+              "time": "18.30",
+              "what": "Grillkväll",
+              "where": "Sommargården"
+            },
+            {
+              "time": "21.00",
+              "what": "Logdans",
+              "where": "Hjortkullen"
+            }
+          ]
+        },
+        {
+          "day": "Lördag 22 juni",
+          "events": [
+            {
+              "time": "12.00",
+              "what": "Fotbollsmatch samt grillning",
+              "where": "Bruksvallen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "connections": [
+        "Elias"
+      ],
+      "days": [
+        {
+          "day": "Fredag 21 juni",
+          "events": [
+            {
+              "time": "10.00",
+              "what": "Plocka blommor och binda krans",
+              "where": "Sommargården"
+            },
+            {
+              "time": "12.00",
+              "what": "Midsommarlunch",
+              "where": "Egen plats"
+            },
+            {
+              "time": "13.30",
+              "what": "Transport till midsommarstången och dansen",
+              "where": "Sommargården"
+            },
+            {
+              "time": "15.30",
+              "what": "Fika",
+              "where": "Sommargården"
+            },
+            {
+              "time": "18.30",
+              "what": "Grillkväll",
+              "where": "Sommargården"
+            },
+            {
+              "time": "21.00",
+              "what": "Logdans",
+              "where": "Hjortkullen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "connections": "*",
+      "days": [
+        {
+          "day": "Fredag 21 juni",
+          "events": [
+            {
+              "time": "13.30",
+              "what": "Transport till midsommarstången och dansen",
+              "where": "Sommargården"
+            },
+            {
+              "time": "18.30",
+              "what": "Grillkväll",
+              "where": "Sommargården"
+            },
+            {
+              "time": "21.00",
+              "what": "Logdans",
+              "where": "Hjortkullen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "swish": {
+    "number": "0722350256",
+    "display": "072-235 02 56"
+  },
+  "maxPeople": 15,
+  "connections": [
+    "Filip",
+    "Ola",
+    "Emma",
+    "Viktor",
+    "Bettan & Kjell",
+    "Maria",
+    "Gustav",
+    "Per & Elisabeth",
+    "Lasse & Karin",
+    "Lokala",
+    "Ola & Anna Carin",
+    "Johan",
+    "Elias"
+  ],
+  "items": [
+    {
+      "id": "logdans",
+      "label": "Logdans",
+      "question": "Vill du vara med på logdansen?",
+      "when": "Fredag 21.00 · Hjortkullen",
+      "price": 130
+    },
+    {
+      "id": "bbq",
+      "label": "Grillkväll",
+      "question": "Vill du vara med på grillkvällen?",
+      "when": "Fredag 18.30 · Sommargården",
+      "price": 50
+    }
+  ],
+  "package": {
+    "id": "package",
+    "label": "Midsommarpaketet",
+    "price": 350,
+    "eligibleConnections": [
+      "Elias",
+      "Filip",
+      "Gustav",
+      "Emma",
+      "Viktor"
+    ],
+    "includes": [
+      {
+        "id": "lunch",
+        "label": "Midsommarlunch"
+      },
+      {
+        "id": "bbq",
+        "label": "Grillkväll"
+      },
+      {
+        "id": "logdans",
+        "label": "Logdans"
+      },
+      {
+        "id": "breakfast",
+        "label": "Frukost"
+      }
+    ]
+  }
+}
