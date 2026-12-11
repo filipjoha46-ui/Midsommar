@@ -20,7 +20,7 @@
   <main>
     <!-- Steg 1: kod -->
     <section id="login" class="card hidden">
-      <h2>Det här är en privat fest</h2>
+      <h2>Det här är ett privat firande</h2>
       <p class="hint">Skriv in koden du fått i inbjudan.</p>
       <form id="login-form">
         <label class="field" for="code">Kod</label>
@@ -30,9 +30,9 @@
       </form>
     </section>
 
-    <!-- Om festen (visas efter koden) -->
+    <!-- Om firandet (visas efter koden) -->
     <section id="about" class="card about hidden">
-      <h2>Om festen</h2>
+      <h2>Om firandet</h2>
       <div id="description"></div>
     </section>
 
@@ -52,12 +52,9 @@
         <p class="hint hidden" id="group-note"></p>
 
         <div id="package-q" class="question hidden">
-          <div class="q">Vill du ha midsommarpaketet? <span class="price" id="package-price"></span></div>
+          <div class="q">Midsommarpaketet <span class="price" id="package-price"></span></div>
+          <p class="hint">Ni som är kopplade till <span id="package-who"></span> anmäls till hela paketet. I paketet ingår:</p>
           <ul class="includes" id="package-includes"></ul>
-          <div class="choice">
-            <label><input type="radio" name="package" value="yes"><span>Ja</span></label>
-            <label><input type="radio" name="package" value="no"><span>Nej</span></label>
-          </div>
         </div>
 
         <div id="items"></div>

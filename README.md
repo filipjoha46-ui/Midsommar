@@ -8,7 +8,7 @@ A small Swedish-language website where guests sign up for our private midsummer 
 1. Enter the event code (the event is private).
 2. Enter their name and choose **who they are connected to**.
 3. The next questions depend on that choice:
-   - **Connected to Elias, Filip, Gustav, Emma or Viktor:** offered the **Midsummer package, 350 kr** (midsummer lunch, BBQ, log dance and breakfast). If they say no, they get the single-activity questions below.
+   - **Connected to Elias, Filip, Gustav, Emma or Viktor:** registered for the **Midsummer package, 350 kr per person** (midsummer lunch, grillkväll, log dance and breakfast). That is their only option.
    - **Everyone else:** *Log dance 130 kr* (yes/no) and *BBQ 50 kr* (yes/no).
 4. Optional phone/e-mail and allergies/comments.
 5. They see the total and a payment reference (e.g. `M1004`). Payment is done later.

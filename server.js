@@ -95,8 +95,8 @@ function priceRegistration(body) {
   const connection = String(body.connection || "");
   if (!config.connections.includes(connection)) throw "Välj vem du är kopplad till.";
   const eligible = isEligible(connection);
-  const takesPackage = eligible && body.package === true;
-  if (takesPackage) {
+  // Guests connected to these people can only take the package
+  if (eligible) {
     return {
       package: true,
       activities: config.package.includes.map((i) => i.id),

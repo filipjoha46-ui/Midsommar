@@ -93,7 +93,7 @@ function buildForm() {
   sel.length = 1;
   for (const c of config.connections) sel.add(new Option(c, c));
 
-  $("package-price").textContent = `${config.package.price} kr`;
+  $("package-price").textContent = `${config.package.price} kr per person`;
   $("package-includes").innerHTML = config.package.includes.map((i) => `<li>${escapeHtml(i.label)}</li>`).join("");
 
   $("items").innerHTML = config.items
@@ -139,18 +139,17 @@ function isEligible() {
 function update() {
   const connection = $("connection").value;
   const eligible = connection && isEligible();
-  const pkg = eligible ? radioValue("package") : null;
 
   $("package-q").classList.toggle("hidden", !eligible);
+  $("package-who").textContent = connection;
   renderProgram(connection);
-  // Single activities: shown to everyone not eligible for the package,
-  // and to package-eligible guests who said no to the package.
-  const showItems = connection && (!eligible || pkg === false);
+  // Package guests get the package only; everyone else chooses activities one by one.
+  const showItems = connection && !eligible;
   document.querySelectorAll(".item-q").forEach((el) => el.classList.toggle("hidden", !showItems));
-  $("extra").classList.toggle("hidden", !connection || (eligible && pkg === null));
+  $("extra").classList.toggle("hidden", !connection);
 
   const n = peopleCount();
-  $("group-note").classList.toggle("hidden", n === 1 || !connection);
+  $("group-note").classList.toggle("hidden", n === 1 || !connection || eligible);
   $("group-note").textContent = `Svaren nedan gäller alla ${n} personer. Ska ni välja olika? Gör då en anmälan per grupp med samma val.`;
   const per = perPersonPrice();
   $("calc").textContent = n > 1 ? `${n} × ${per} kr = ` : "";
@@ -158,7 +157,7 @@ function update() {
 }
 
 function perPersonPrice() {
-  if (isEligible() && radioValue("package") === true) return config.package.price;
+  if (isEligible()) return config.package.price;
   return config.items.reduce((sum, i) => sum + (radioValue("item-" + i.id) ? i.price : 0), 0);
 }
 
@@ -172,12 +171,11 @@ $("reg-form").addEventListener("submit", async (e) => {
     connection: $("connection").value,
     contact: $("contact").value,
     comment: $("comment").value,
-    package: isEligible() ? radioValue("package") === true : false,
+    package: isEligible(),
     items: {},
   };
   if (body.people.some((n) => !n)) return (err.textContent = body.people.length > 1 ? "Skriv ett namn för varje person." : "Skriv ditt namn.");
   if (!body.connection) return (err.textContent = "Välj vem du är kopplad till.");
-  if (isEligible() && radioValue("package") === null) return (err.textContent = "Svara om du vill ha midsommarpaketet.");
   if (!body.package) {
     for (const i of config.items) {
       const v = radioValue("item-" + i.id);

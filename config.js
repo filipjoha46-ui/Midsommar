@@ -1,4 +1,4 @@
-// Inställningar för festen. Ändra här för att byta personer, program, aktiviteter och priser.
+// Inställningar för firandet. Ändra här för att byta personer, program, aktiviteter och priser.
 
 // Programpunkter som återanvänds i de olika programmen nedan.
 // OBS: datumen kommer från programbladet – kontrollera att de stämmer för i år.
@@ -17,7 +17,7 @@ module.exports = {
   venue: "Rostorps Gård, Vimmerby",
   since: "Sedan 1977",
 
-  // Beskrivning av festen, visas överst efter att gästen skrivit in koden.
+  // Beskrivning av firandet, visas överst efter att gästen skrivit in koden.
   // Varje stycke är en egen rad i listan.
   description: [
     "Sedan 1977 firas midsommar på Rostorps Gård i Vimmerby. Familj, vänner och grannar samlas för att fira sommaren på riktigt gammaldags vis.",
@@ -74,7 +74,7 @@ module.exports = {
     { id: "bbq", label: "Grillkväll", question: "Vill du vara med på grillkvällen?", when: "Fredag 18.30 · Sommargården", price: 50 },
   ],
 
-  // Paket som erbjuds gäster kopplade till personerna i listan
+  // Gäster kopplade till personerna i listan får bara välja paketet
   package: {
     id: "package",
     label: "Midsommarpaketet",
