@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Midsommar – anmälan</title>
+  <title>Midsommar på Rostorp – anmälan</title>
+  <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="hero" style="--hero: url('/images/hage.jpg')">
     <div class="hero-text">
-      <p class="eyebrow">Välkommen till</p>
-      <h1>Midsommar</h1>
-      <p>Lunch under träden, logdans, BBQ och frukost dagen efter.<br>Anmäl dig här.</p>
+      <img class="logo" src="/images/logo-badge.png" alt="Midsommar på Rostorp – sedan 1977" width="132" height="132">
+      <p class="welcome">Varmt välkommen till</p>
+      <h1>Midsommar på Rostorp</h1>
+      <p class="venue">Rostorps Gård, Vimmerby</p>
     </div>
   </header>
 
@@ -78,6 +80,13 @@
       <div class="actions">
         <button id="another">Anmäl en person till</button>
       </div>
+    </section>
+
+    <!-- Programmet (visas efter koden) -->
+    <section id="program" class="card hidden">
+      <h2>Programmet</h2>
+      <p class="hint" id="program-intro"></p>
+      <div id="program-days"></div>
     </section>
 
     <div class="photos">

@@ -5,6 +5,21 @@ let config = null;
 
 function show(id) {
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", s !== id);
+  $("program").classList.toggle("hidden", id === "login" || !config);
+}
+
+function renderProgram() {
+  $("program-intro").textContent = config.programIntro || "";
+  $("program-days").innerHTML = (config.program || [])
+    .map(
+      (d) => `<h3 class="day">${escapeHtml(d.day)}</h3>
+      <ol class="schedule">${d.events
+        .map(
+          (e) => `<li><span class="time">${escapeHtml(e.time)}</span><span class="what">${escapeHtml(e.what)}<span class="where">${escapeHtml(e.where)}</span></span></li>`
+        )
+        .join("")}</ol>`
+    )
+    .join("");
 }
 
 async function api(path, options = {}) {
@@ -22,6 +37,7 @@ async function start() {
   try {
     config = await api("/api/config");
     buildForm();
+    renderProgram();
     show("register");
   } catch (e) {
     show("login");
@@ -65,6 +81,7 @@ function buildForm() {
     .map(
       (i) => `<div class="question item-q hidden">
         <div class="q">${escapeHtml(i.question || i.label)} <span class="price">${i.price} kr</span></div>
+        ${i.when ? `<div class="when">${escapeHtml(i.when)}</div>` : ""}
         ${yesNo("item-" + i.id)}
       </div>`
     )

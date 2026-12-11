@@ -3,8 +3,8 @@
   --card: #ffffff;
   --ink: #1f2a1f;
   --muted: #5d6b5d;
-  --green: #2f6b3a;
-  --green-dark: #24542d;
+  --green: #1e7a32;
+  --green-dark: #165f26;
   --yellow: #f2c94c;
   --line: #dfe3d6;
   --danger: #b3261e;
@@ -33,16 +33,21 @@ body {
 .hero.small { min-height: 0; padding: 60px 20px 40px; align-items: center; }
 .hero-text { max-width: 620px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
 .hero h1 {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  font-size: clamp(2.8rem, 9vw, 4.6rem);
+  margin: 4px 0 0;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.3rem, 8vw, 4.2rem);
   letter-spacing: 0.01em;
-  line-height: 1.05;
+  line-height: 1.02;
+  text-wrap: balance;
 }
-.hero.small h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.hero .logo { display: block; margin: 0 auto 14px; width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+.hero.small .logo { width: 72px; height: 72px; margin-bottom: 8px; }
+.hero .welcome { font-family: "Times New Roman", Times, Georgia, serif; font-size: clamp(1.2rem, 3.5vw, 1.6rem); margin: 0; }
+.hero .venue { margin-top: 8px; font-size: 1rem; }
+.hero.small h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
 .hero p { margin: 10px 0 0; font-size: 1.05rem; opacity: 0.95; }
-.hero .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; margin: 0 0 6px; }
 .photos { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; margin-top: 8px; }
 .photos img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; display: block; }
 @media (max-width: 560px) { .photos img { height: 170px; } }
@@ -57,7 +62,14 @@ main.wide { max-width: 1100px; }
   margin-bottom: 16px;
   box-shadow: 0 10px 30px rgba(31, 42, 31, 0.08);
 }
-h2 { margin: 0 0 10px; font-size: 1.45rem; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h2 { margin: 0 0 10px; font-size: 1.5rem; font-family: "Times New Roman", Times, Georgia, serif; font-weight: 700; color: var(--green); }
+.when { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+h3.day { font-family: "Times New Roman", Times, Georgia, serif; font-size: 1.2rem; margin: 18px 0 6px; }
+ol.schedule { list-style: none; margin: 0; padding: 0; }
+ol.schedule li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+ol.schedule li:last-child { border-bottom: 0; }
+.schedule .time { font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.schedule .where { display: block; color: var(--muted); font-size: 0.9rem; }
 label.field { display: block; font-weight: 600; margin: 16px 0 6px; }
 .hint { color: var(--muted); font-size: 0.9rem; font-weight: normal; }
 input[type="text"], input[type="password"], select, textarea {
