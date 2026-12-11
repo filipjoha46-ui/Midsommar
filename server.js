@@ -14,6 +14,7 @@ const PAYMENT_INFO = process.env.PAYMENT_INFO || "";
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "registrations.json");
 const PUBLIC_DIR = path.join(__dirname, "public");
+const MAX_PEOPLE = 15;
 
 if (!process.env.EVENT_CODE || !process.env.ADMIN_CODE) {
   console.warn("WARNING: EVENT_CODE and/or ADMIN_CODE not set; using defaults. Set them before going live.");
@@ -99,7 +100,7 @@ function priceRegistration(body) {
     return {
       package: true,
       activities: config.package.includes.map((i) => i.id),
-      total: config.package.price,
+      perPerson: config.package.price,
     };
   }
   const activities = [];
@@ -112,7 +113,7 @@ function priceRegistration(body) {
       total += item.price;
     }
   }
-  return { package: false, activities, total };
+  return { package: false, activities, perPerson: total };
 }
 
 function clean(s, max) {
@@ -168,23 +169,29 @@ function summary() {
   const perActivity = Object.fromEntries(Object.keys(activityLabels).map((id) => [id, 0]));
   const perConnection = Object.fromEntries(config.connections.map((c) => [c, 0]));
   let total = 0, paid = 0, packages = 0;
+  let people = 0;
   for (const r of registrations) {
-    for (const a of r.activities) perActivity[a] = (perActivity[a] || 0) + 1;
-    perConnection[r.connection] = (perConnection[r.connection] || 0) + 1;
+    const n = r.count || 1;
+    people += n;
+    for (const a of r.activities) perActivity[a] = (perActivity[a] || 0) + n;
+    perConnection[r.connection] = (perConnection[r.connection] || 0) + n;
     total += r.total;
     if (r.paid) paid += r.total;
-    if (r.package) packages++;
+    if (r.package) packages += n;
   }
-  return { people: registrations.length, packages, perActivity, activityLabels, perConnection, total, paid, unpaid: total - paid };
+  return { people, groups: registrations.length, packages, perActivity, activityLabels, perConnection, total, paid, unpaid: total - paid };
 }
 
 function csv() {
   const labels = summary().activityLabels;
   const ids = Object.keys(labels);
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = [["Namn", "Kopplad till", "Paket", ...ids.map((i) => labels[i]), "Summa (kr)", "Betalt", "Kontakt", "Kommentar", "Anmäld"]];
+  // En rad per person, så att det går att räkna direkt i Excel
+  const rows = [["Ref", "Namn", "Kopplad till", "Paket", ...ids.map((i) => labels[i]), "Pris per person (kr)", "Gruppens summa (kr)", "Betalt", "Kontakt", "Kommentar", "Anmäld"]];
   for (const r of registrations) {
-    rows.push([r.name, r.connection, r.package ? "Ja" : "Nej", ...ids.map((i) => (r.activities.includes(i) ? "Ja" : "")), r.total, r.paid ? "Ja" : "Nej", r.contact, r.comment, r.createdAt]);
+    for (const person of r.people || [r.name]) {
+      rows.push([r.ref, person, r.connection, r.package ? "Ja" : "Nej", ...ids.map((i) => (r.activities.includes(i) ? "Ja" : "")), r.perPerson ?? r.total, r.total, r.paid ? "Ja" : "Nej", r.contact, r.comment, r.createdAt]);
+    }
   }
   return "﻿" + rows.map((row) => row.map(esc).join(";")).join("\r\n");
 }
@@ -213,13 +220,14 @@ const server = http.createServer(async (req, res) => {
       if (!who) return send(res, 401, { error: "Ange koden först." });
 
       if (p === "/api/config" && req.method === "GET") {
-        return send(res, 200, { ...config, paymentInfo: PAYMENT_INFO, role: who });
+        return send(res, 200, { ...config, paymentInfo: PAYMENT_INFO, maxPeople: MAX_PEOPLE, role: who });
       }
 
       if (p === "/api/registrations" && req.method === "POST") {
         const body = await readJson(req);
-        const name = clean(body.name, 100);
-        if (!name) return send(res, 400, { error: "Skriv ditt namn." });
+        const people = (Array.isArray(body.people) ? body.people : [body.name]).map((n) => clean(n, 100));
+        if (people.length < 1 || people.length > MAX_PEOPLE) return send(res, 400, { error: `Du kan anmäla 1–${MAX_PEOPLE} personer åt gången.` });
+        if (people.some((n) => !n)) return send(res, 400, { error: "Skriv ett namn för varje person." });
         let priced;
         try {
           priced = priceRegistration(body);
@@ -229,11 +237,14 @@ const server = http.createServer(async (req, res) => {
         const reg = {
           id: crypto.randomBytes(6).toString("hex"),
           ref: "M" + (Math.max(1000, ...registrations.map((r) => Number(r.ref.slice(1)) || 0)) + 1),
-          name,
+          name: people.join(", "),
+          people,
+          count: people.length,
           connection: body.connection,
           contact: clean(body.contact, 120),
           comment: clean(body.comment, 500),
           ...priced,
+          total: priced.perPerson * people.length,
           paid: false,
           createdAt: new Date().toISOString(),
         };

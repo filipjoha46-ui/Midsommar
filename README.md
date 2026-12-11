@@ -36,12 +36,14 @@ Then open http://localhost:3000.
 |---|---|
 | `EVENT_CODE` | Code guests need to sign up (not case-sensitive) |
 | `ADMIN_CODE` | Code for the overview page. Keep it different from `EVENT_CODE` |
-| `PAYMENT_INFO` | Payment instructions shown after sign-up, e.g. `Swish 07X-XXX XX XX, write your reference in the message` |
+| `PAYMENT_INFO` | Optional extra payment note shown under the Swish box |
 | `SESSION_SECRET` | Any long random string; keeps people logged in across restarts |
 | `DATA_DIR` | Folder where registrations are saved (default `./data`) |
 | `PORT` | Port to listen on (default 3000) |
 
-People, activities and prices are in `config.js`.
+People, program, activities, prices and the Swish number are in `config.js`.
+
+Guests choose how many people they register (1–15) and enter one name each; the answers apply to the whole group. After sending, a **Swish button** opens the Swish app with number, amount and message (the reference) filled in, with the number shown for manual payment as a fallback.
 
 ## Putting it online
 

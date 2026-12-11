@@ -33,15 +33,17 @@
     <!-- Steg 2: anmälan -->
     <section id="register" class="card hidden">
       <h2>Din anmälan</h2>
-      <p class="hint">Anmäl en person i taget. Du kan lägga till fler efteråt.</p>
       <form id="reg-form" novalidate>
-        <label class="field" for="name">För- och efternamn</label>
-        <input id="name" type="text" autocomplete="name" required>
+        <label class="field" for="count">Hur många personer vill du anmäla?</label>
+        <select id="count"></select>
+
+        <div id="names"></div>
 
         <label class="field" for="connection">Vem är du kopplad till?</label>
         <select id="connection" required>
           <option value="">Välj…</option>
         </select>
+        <p class="hint hidden" id="group-note"></p>
 
         <div id="package-q" class="question hidden">
           <div class="q">Vill du ha midsommarpaketet? <span class="price" id="package-price"></span></div>
@@ -60,25 +62,35 @@
           <label class="field" for="comment">Allergier eller övrigt <span class="hint">(valfritt)</span></label>
           <textarea id="comment"></textarea>
 
-          <div class="total"><span>Att betala</span><span class="price" id="total">0 kr</span></div>
+          <div class="total"><span>Att betala</span><span><span class="calc" id="calc"></span><span class="price" id="total">0 kr</span></span></div>
         </div>
 
-        <div class="actions"><button type="submit" id="submit">Anmäl mig</button></div>
+        <div class="actions"><button type="submit" id="submit">Skicka anmälan</button></div>
         <div class="error" id="reg-error"></div>
       </form>
     </section>
 
     <!-- Steg 3: bekräftelse -->
     <section id="done" class="card hidden">
-      <h2>Tack – du är anmäld! 🌼</h2>
+      <h2 id="done-title">Tack – ni är anmälda! 🌼</h2>
       <dl class="receipt" id="receipt"></dl>
-      <div id="payment" class="hidden">
-        <h3>Så betalar du</h3>
-        <p id="payment-info"></p>
+
+      <div id="payment" class="swish hidden">
+        <h3>Betala med Swish</h3>
+        <p class="hint">Du kan betala nu eller senare.</p>
+        <a class="swish-btn" id="swish-link" href="#">Öppna Swish och betala <span id="swish-amount"></span></a>
+        <p class="hint">Knappen öppnar Swish-appen med belopp och meddelande ifyllt. Fungerar det inte, eller sitter du vid en dator, swisha manuellt:</p>
+        <dl class="swish-manual">
+          <dt>Nummer</dt><dd><span id="swish-number"></span> <button type="button" class="small secondary" data-copy="swish-number-raw">Kopiera</button></dd>
+          <dt>Belopp</dt><dd><span id="swish-sum"></span></dd>
+          <dt>Meddelande</dt><dd><span id="swish-msg"></span> <button type="button" class="small secondary" data-copy="swish-msg">Kopiera</button></dd>
+        </dl>
+        <span id="swish-number-raw" class="hidden"></span>
+        <p id="payment-info" class="hint"></p>
       </div>
-      <p class="hint">Du behöver inte betala nu – det går bra att betala senare. Ange din referens när du betalar.</p>
+
       <div class="actions">
-        <button id="another">Anmäl en person till</button>
+        <button id="another">Gör en till anmälan</button>
       </div>
     </section>
 

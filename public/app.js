@@ -70,6 +70,11 @@ function radioValue(name) {
 }
 
 function buildForm() {
+  const count = $("count");
+  count.length = 0;
+  for (let n = 1; n <= (config.maxPeople || 15); n++) count.add(new Option(n === 1 ? "1 person" : `${n} personer`, n));
+  renderNames();
+
   const sel = $("connection");
   sel.length = 1;
   for (const c of config.connections) sel.add(new Option(c, c));
@@ -89,9 +94,27 @@ function buildForm() {
 
   if (!buildForm.bound) {
     $("reg-form").addEventListener("change", update);
+    $("count").addEventListener("change", renderNames);
     buildForm.bound = true;
   }
   update();
+}
+
+// One name field per person; keeps what has already been typed
+function renderNames() {
+  const n = Number($("count").value) || 1;
+  const box = $("names");
+  const typed = [...box.querySelectorAll("input")].map((i) => i.value);
+  box.innerHTML = Array.from({ length: n }, (_, i) => {
+    const label = n === 1 ? "För- och efternamn" : `Person ${i + 1} – för- och efternamn`;
+    return `<label class="field" for="person-${i}">${label}</label>
+      <input id="person-${i}" type="text" autocomplete="${i === 0 ? "name" : "off"}" value="${escapeHtml(typed[i] || "")}">`;
+  }).join("");
+  update();
+}
+
+function peopleCount() {
+  return Number($("count").value) || 1;
 }
 
 function isEligible() {
@@ -111,10 +134,15 @@ function update() {
   document.querySelectorAll(".item-q").forEach((el) => el.classList.toggle("hidden", !showItems));
   $("extra").classList.toggle("hidden", !connection || (eligible && pkg === null));
 
-  $("total").textContent = `${calcTotal()} kr`;
+  const n = peopleCount();
+  $("group-note").classList.toggle("hidden", n === 1 || !connection);
+  $("group-note").textContent = `Svaren nedan gäller alla ${n} personer. Ska ni välja olika? Gör då en anmälan per grupp med samma val.`;
+  const per = perPersonPrice();
+  $("calc").textContent = n > 1 ? `${n} × ${per} kr = ` : "";
+  $("total").textContent = `${per * n} kr`;
 }
 
-function calcTotal() {
+function perPersonPrice() {
   if (isEligible() && radioValue("package") === true) return config.package.price;
   return config.items.reduce((sum, i) => sum + (radioValue("item-" + i.id) ? i.price : 0), 0);
 }
@@ -125,14 +153,14 @@ $("reg-form").addEventListener("submit", async (e) => {
   err.textContent = "";
 
   const body = {
-    name: $("name").value.trim(),
+    people: [...$("names").querySelectorAll("input")].map((i) => i.value.trim()),
     connection: $("connection").value,
     contact: $("contact").value,
     comment: $("comment").value,
     package: isEligible() ? radioValue("package") === true : false,
     items: {},
   };
-  if (!body.name) return (err.textContent = "Skriv ditt namn.");
+  if (body.people.some((n) => !n)) return (err.textContent = body.people.length > 1 ? "Skriv ett namn för varje person." : "Skriv ditt namn.");
   if (!body.connection) return (err.textContent = "Välj vem du är kopplad till.");
   if (isEligible() && radioValue("package") === null) return (err.textContent = "Svara om du vill ha midsommarpaketet.");
   if (!body.package) {
@@ -163,24 +191,70 @@ function showReceipt(reg) {
     ? `${config.package.label}: ${reg.activities.map((a) => labels[a]).join(", ")}`
     : reg.activities.map((a) => labels[a]).join(", ") || "Inga betalda aktiviteter";
 
+  const people = reg.people || [reg.name];
+  const several = people.length > 1;
+  $("done-title").textContent = several ? "Tack – ni är anmälda! 🌼" : "Tack – du är anmäld! 🌼";
   $("receipt").innerHTML = `
-    <dt>Namn</dt><dd>${escapeHtml(reg.name)}</dd>
+    <dt>${several ? `Anmälda (${people.length} personer)` : "Namn"}</dt><dd>${people.map(escapeHtml).join("<br>")}</dd>
     <dt>Kopplad till</dt><dd>${escapeHtml(reg.connection)}</dd>
-    <dt>Du är anmäld till</dt><dd>${escapeHtml(what)}</dd>
-    <dt>Att betala</dt><dd>${reg.total} kr</dd>
-    <dt>Betalningsreferens</dt><dd>${escapeHtml(reg.ref)} ${escapeHtml(reg.name)}</dd>`;
-  $("payment").classList.toggle("hidden", !config.paymentInfo || reg.total === 0);
-  $("payment-info").textContent = config.paymentInfo;
+    <dt>${several ? "Ni är anmälda till" : "Du är anmäld till"}</dt><dd>${escapeHtml(what)}</dd>
+    <dt>Att betala</dt><dd>${several ? `${people.length} × ${reg.perPerson} kr = ` : ""}${reg.total} kr</dd>
+    <dt>Referens</dt><dd>${escapeHtml(reg.ref)}</dd>`;
+
+  const message = swishMessage(reg);
+  const swish = config.swish || {};
+  $("payment").classList.toggle("hidden", !swish.number || reg.total === 0);
+  $("swish-link").href = swishLink(swish.number, reg.total, message);
+  $("swish-amount").textContent = `${reg.total} kr`;
+  $("swish-number").textContent = swish.display || swish.number || "";
+  $("swish-number-raw").textContent = swish.number || "";
+  $("swish-sum").textContent = `${reg.total} kr`;
+  $("swish-msg").textContent = message;
+  $("payment-info").textContent = config.paymentInfo || "";
   show("done");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+// Swish allows max 50 characters and a limited character set in the message
+function swishMessage(reg) {
+  const first = (reg.people || [reg.name])[0].split(" ")[0];
+  return `${reg.ref} ${first}${(reg.count || 1) > 1 ? ` +${reg.count - 1}` : ""}`
+    .replace(/[^0-9A-Za-zÅÄÖåäöÉéÜü :;.,?!()+\-]/g, "")
+    .slice(0, 50);
+}
+
+// Opens the Swish app with number, amount and message filled in
+function swishLink(number, amount, message) {
+  const data = {
+    version: 1,
+    payee: { value: number, editable: false },
+    amount: { value: amount, editable: false },
+    message: { value: message, editable: true },
+  };
+  return "swish://payment?data=" + encodeURIComponent(JSON.stringify(data));
+}
+
+document.querySelectorAll("[data-copy]").forEach((btn) =>
+  btn.addEventListener("click", async () => {
+    const text = $(btn.dataset.copy).textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Kopierat!";
+    } catch {
+      btn.textContent = "Markera och kopiera";
+    }
+    setTimeout(() => (btn.textContent = "Kopiera"), 2000);
+  })
+);
 
 $("another").addEventListener("click", () => {
   const keepConnection = $("connection").value;
   $("reg-form").reset();
+  $("names").innerHTML = "";
   $("connection").value = keepConnection;
-  update();
+  renderNames();
   show("register");
-  $("name").focus();
+  $("count").focus();
 });
 
 function escapeHtml(s) {

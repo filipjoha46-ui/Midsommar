@@ -56,7 +56,8 @@ function bars(entries) {
 function render() {
   const s = data.summary;
   $("stats").innerHTML = [
-    [s.people, "Anmälda"],
+    [s.people, "Anmälda personer"],
+    [s.groups, "Anmälningar"],
     [s.packages, "Paket"],
     [`${s.total} kr`, "Totalt att få in"],
     [`${s.paid} kr`, "Betalt"],
@@ -86,7 +87,7 @@ function renderRows() {
   const fp = $("filter-paid").value;
 
   const rows = data.registrations
-    .filter((r) => !q || r.name.toLowerCase().includes(q))
+    .filter((r) => !q || r.name.toLowerCase().includes(q) || r.ref.toLowerCase().includes(q))
     .filter((r) => !fc || r.connection === fc)
     .filter((r) => !fa || r.activities.includes(fa))
     .filter((r) => !fp || (fp === "yes") === r.paid)
@@ -100,7 +101,7 @@ function renderRows() {
       .map(
         (r) => `<tr>
       <td>${esc(r.ref)}</td>
-      <td>${esc(r.name)}</td>
+      <td>${(r.people || [r.name]).map(esc).join("<br>")}${(r.count || 1) > 1 ? `<div class="hint">${r.count} personer · ${r.perPerson} kr/person</div>` : ""}</td>
       <td>${esc(r.connection)}</td>
       <td>${r.package ? '<span class="tag pkg">Paket</span>' : ""}${r.activities.map((a) => `<span class="tag">${esc(labels[a] || a)}</span>`).join("") || '<span class="hint">—</span>'}</td>
       <td class="num">${r.total} kr</td>
@@ -122,7 +123,7 @@ $("rows").addEventListener("click", async (e) => {
       await load();
     } else if (delBtn) {
       const r = data.registrations.find((x) => x.id === delBtn.dataset.delete);
-      if (!confirm(`Ta bort anmälan för ${r.name}?`)) return;
+      if (!confirm(`Ta bort anmälan ${r.ref} (${r.name})?`)) return;
       await api(`/api/admin/registrations/${r.id}`, { method: "DELETE" });
       await load();
     }

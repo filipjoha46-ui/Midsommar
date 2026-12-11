@@ -150,3 +150,19 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
 .bar-row { display: grid; grid-template-columns: 140px 1fr 36px; gap: 8px; align-items: center; margin: 5px 0; font-size: 0.92rem; }
 .bar { height: 12px; background: var(--green); border-radius: 6px; min-width: 2px; }
+
+/* Swish */
+.calc { color: var(--muted); font-size: 0.95rem; margin-right: 4px; }
+.swish { margin-top: 18px; padding: 18px; border-radius: 12px; background: #f1f7ef; border: 1px solid #d3e6cd; }
+.swish h3 { margin: 0; }
+.swish-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 12px 0; padding: 14px 18px; min-height: 48px;
+  border-radius: 10px; background: var(--green); color: #fff;
+  font-weight: 700; text-decoration: none; text-align: center;
+}
+.swish-btn:hover { background: var(--green-dark); }
+.swish-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.swish-manual { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 10px 0 0; }
+.swish-manual dt { color: var(--muted); font-size: 0.9rem; }
+.swish-manual dd { margin: 0; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

@@ -26,6 +26,9 @@ module.exports = {
     },
   ],
 
+  // Swish-nummer som gästerna betalar till
+  swish: { number: "0722350256", display: "072-235 02 56" },
+
   // Alternativ för "Vem är du kopplad till?"
   connections: [
     "Filip",
