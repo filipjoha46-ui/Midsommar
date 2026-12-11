@@ -1,0 +1,13 @@
+{
+  "name": "midsommar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sign-up site for our private midsummer event",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midsummer – sign up</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🌼 Midsummer 🌼</h1>
+    <p>Sign up for the celebration</p>
+  </header>
+
+  <main>
+    <!-- Step 1: event code -->
+    <section id="login" class="card hidden">
+      <h2>This is a private event</h2>
+      <form id="login-form">
+        <label class="field" for="code">Event code</label>
+        <input id="code" type="password" autocomplete="off" required>
+        <div class="actions"><button type="submit">Continue</button></div>
+        <div class="error" id="login-error"></div>
+      </form>
+    </section>
+
+    <!-- Step 2: registration -->
+    <section id="register" class="card hidden">
+      <h2>Your registration</h2>
+      <p class="hint">Register one person at a time. You can add more people afterwards.</p>
+      <form id="reg-form" novalidate>
+        <label class="field" for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" required>
+
+        <label class="field" for="connection">Who are you connected to?</label>
+        <select id="connection" required>
+          <option value="">Choose…</option>
+        </select>
+
+        <div id="package-q" class="question hidden">
+          <div class="q">Do you want the Midsummer package? <span class="price" id="package-price"></span></div>
+          <ul class="includes" id="package-includes"></ul>
+          <div class="choice">
+            <label><input type="radio" name="package" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="package" value="no"><span>No</span></label>
+          </div>
+        </div>
+
+        <div id="items"></div>
+
+        <div id="extra" class="hidden">
+          <label class="field" for="contact">Phone or e-mail <span class="hint">(optional)</span></label>
+          <input id="contact" type="text" autocomplete="tel">
+          <label class="field" for="comment">Allergies or comments <span class="hint">(optional)</span></label>
+          <textarea id="comment"></textarea>
+
+          <div class="total"><span>To pay</span><span class="price" id="total">0 kr</span></div>
+        </div>
+
+        <div class="actions"><button type="submit" id="submit">Sign up</button></div>
+        <div class="error" id="reg-error"></div>
+      </form>
+    </section>
+
+    <!-- Step 3: confirmation -->
+    <section id="done" class="card hidden">
+      <h2>Thank you – you're signed up! 🎉</h2>
+      <dl class="receipt" id="receipt"></dl>
+      <div id="payment" class="hidden">
+        <h3>How to pay</h3>
+        <p id="payment-info"></p>
+      </div>
+      <p class="hint">You don't need to pay now – you can pay later. Please include your reference when paying.</p>
+      <div class="actions">
+        <button id="another">Register another person</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
