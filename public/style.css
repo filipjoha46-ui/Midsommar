@@ -166,3 +166,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .swish-manual { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 10px 0 0; }
 .swish-manual dt { color: var(--muted); font-size: 0.9rem; }
 .swish-manual dd { margin: 0; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Om festen */
+.about p { margin: 0 0 10px; font-size: 1.05rem; }
+.about p:last-child { margin-bottom: 0; }

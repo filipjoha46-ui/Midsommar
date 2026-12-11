@@ -4,7 +4,7 @@ A small Swedish-language website where guests sign up for our private midsummer 
 
 ## How it works
 
-**Guests** (`/`): the page shows the Rostorp logo, and after the code the full program from `config.js`.
+**Guests** (`/`): the page shows the Rostorp logo. After the code they see a description of the event, and once they choose who they are connected to, the program for that group (set in `config.js` under `programs`).
 1. Enter the event code (the event is private).
 2. Enter their name and choose **who they are connected to**.
 3. The next questions depend on that choice:

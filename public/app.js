@@ -5,12 +5,26 @@ let config = null;
 
 function show(id) {
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", s !== id);
-  $("program").classList.toggle("hidden", id === "login" || !config);
+  $("about").classList.toggle("hidden", id === "login" || !config);
+  renderProgram(id === "login" ? "" : $("connection").value);
 }
 
-function renderProgram() {
+function renderDescription() {
+  $("description").innerHTML = (config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  $("about").classList.toggle("hidden", !(config.description || []).length);
+}
+
+// The program depends on who the guest is connected to
+function programFor(connection) {
+  return (config.programs || []).find((p) => p.connections === "*" || p.connections.includes(connection));
+}
+
+function renderProgram(connection) {
+  const program = connection && config ? programFor(connection) : null;
+  $("program").classList.toggle("hidden", !program);
+  if (!program) return;
   $("program-intro").textContent = config.programIntro || "";
-  $("program-days").innerHTML = (config.program || [])
+  $("program-days").innerHTML = program.days
     .map(
       (d) => `<h3 class="day">${escapeHtml(d.day)}</h3>
       <ol class="schedule">${d.events
@@ -37,7 +51,7 @@ async function start() {
   try {
     config = await api("/api/config");
     buildForm();
-    renderProgram();
+    renderDescription();
     show("register");
   } catch (e) {
     show("login");
@@ -128,6 +142,7 @@ function update() {
   const pkg = eligible ? radioValue("package") : null;
 
   $("package-q").classList.toggle("hidden", !eligible);
+  renderProgram(connection);
   // Single activities: shown to everyone not eligible for the package,
   // and to package-eligible guests who said no to the package.
   const showItems = connection && (!eligible || pkg === false);
