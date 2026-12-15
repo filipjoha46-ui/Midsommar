@@ -1,14 +1,52 @@
 {
-  "_info": "Inställningar för firandet. Läses både av sidan och av Google-skriptet. apiUrl är länken från Google Apps Script (Driftsätt > Webbapp).",
+  "_info": "Inställningar för firandet. Läses både av sidan och av Google-skriptet. Text som visas för gästerna skrivs som {\"sv\": \"...\", \"en\": \"...\"}. apiUrl är länken från Google Apps Script (Driftsätt > Webbapp).",
   "apiUrl": "",
-  "eventName": "Midsommar på Rostorp",
+  "eventName": {
+    "sv": "Midsommar på Rostorp",
+    "en": "Midsummer at Rostorp"
+  },
   "venue": "Rostorps Gård, Vimmerby",
-  "since": "Sedan 1977",
-  "description": [
-    "Sedan 1977 firas midsommar på Rostorps Gård i Vimmerby. Familj, vänner och grannar samlas för att fira sommaren på riktigt gammaldags vis.",
-    "Vi plockar blommor och binder kransar, dansar kring midsommarstången, grillar tillsammans på kvällen och avslutar med logdans. Välkommen att fira med oss!"
-  ],
-  "programIntro": "Tidsschemat är en uppskattning och alla sällskap är välkomna att delta på alla aktiviteter.",
+  "contactEmail": "filip.joha46@gmail.com",
+  "details": {
+    "hosts": "Filip & Emma Johansson",
+    "place": {
+      "sv": "Rostorps gård, Lönneberga (Vimmerby kommun), Kalmar län",
+      "en": "Rostorps gård, Lönneberga (Vimmerby municipality), Kalmar County, Sweden"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rostorps%20g%C3%A5rd%2C%20L%C3%B6nneberga",
+    "when": {
+      "sv": "Torsdag 18 – lördag 20 juni",
+      "en": "Thursday 18 – Saturday 20 June"
+    },
+    "payBy": {
+      "sv": "11 juni",
+      "en": "11 June"
+    },
+    "private": {
+      "sv": "Privat – endast för inbjudna",
+      "en": "Private – invited guests only"
+    }
+  },
+  "description": {
+    "sv": [
+      "Efter förra årets succé ser vi verkligen fram emot en ännu större och bättre midsommar i år! Firandet hålls på Rostorps gård tillsammans med cirka 100–150 vänner och släkt till familjen Johansson. Under helgen huserar vi på gårdens herrgård och njuter av både miljön och sällskapet.",
+      "Vi öppnar dörrarna redan på torsdag eftermiddag den 18 juni för en mjukstart på helgen. Då finns det möjlighet att komma i ordning, umgås och börja ladda upp inför midsommarafton.",
+      "På midsommarafton, fredag den 19 juni, drar vi officiellt igång klockan 10.00. Då kan ni packa in på era rum och passa på att plocka blommor på gårdens ängar inför midsommardansen i Pelarne. Traktorer med släp kör oss till och från dansen, så att alla smidigt kan åka tillsammans.",
+      "Under dagen äter vi en trevlig midsommarlunch, och efter dansen väntar en grillkväll på herrgården med kött från gården. När middagen är avklarad fortsätter kvällen i logen, där det först blir lite dans som sedan övergår i full fest. I logen finns en öppen bar att ta av.",
+      "Inför veckan skickas en lista ut där alla får hjälpa till med till exempel midsommarlunchen och andra delar av arrangemanget. Betalningen görs med Swish senast den 11 juni. Anmäl dig gärna så tidigt som möjligt så att vi kan planera. Vi hoppas att ni är lika taggade som vi på en riktigt magisk midsommarhelg!"
+    ],
+    "en": [
+      "After last year’s success, we’re really looking forward to an even bigger and better midsummer this year! The celebration takes place at Rostorps gård with around 100–150 friends and relatives of the Johansson family. Over the weekend we stay in the farm’s manor house and enjoy both the setting and the company.",
+      "We open the doors on Thursday afternoon, 18 June, for a soft start to the weekend – a chance to settle in, spend time together and get ready for Midsummer Eve.",
+      "On Midsummer Eve, Friday 19 June, we officially get going at 10.00. You can move into your rooms and pick flowers in the farm’s meadows for the midsummer dance in Pelarne. Tractors with trailers take us to and from the dance, so everyone can travel together.",
+      "During the day we have a midsummer lunch, and after the dance there’s a barbecue evening at the manor with meat from the farm. After dinner the evening continues in the barn, starting with some dancing that turns into a full party. There’s an open bar in the barn.",
+      "Before the week, we’ll send out a list where everyone can help with things like the midsummer lunch and other parts of the arrangements. Payment is made by Swish by 11 June. Please register as early as possible so we can plan. We hope you’re as excited as we are for a truly magical midsummer weekend!"
+    ]
+  },
+  "programIntro": {
+    "sv": "Tidsschemat är en uppskattning och alla sällskap är välkomna att delta på alla aktiviteter.",
+    "en": "The schedule is approximate, and all groups are welcome to join every activity."
+  },
   "programs": [
     {
       "connections": [
@@ -19,46 +57,107 @@
       ],
       "days": [
         {
-          "day": "Fredag 21 juni",
+          "day": {
+            "sv": "Torsdag 18 juni",
+            "en": "Thursday 18 June"
+          },
+          "events": [
+            {
+              "time": {
+                "sv": "Eftermiddag",
+                "en": "Afternoon"
+              },
+              "what": {
+                "sv": "Dörrarna öppnar – mjukstart på helgen",
+                "en": "Doors open – a soft start to the weekend"
+              },
+              "where": {
+                "sv": "Herrgården, Rostorps gård",
+                "en": "The manor, Rostorps gård"
+              }
+            }
+          ]
+        },
+        {
+          "day": {
+            "sv": "Fredag 19 juni – midsommarafton",
+            "en": "Friday 19 June – Midsummer Eve"
+          },
           "events": [
             {
               "time": "10.00",
-              "what": "Plocka blommor och binda krans",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Vi drar igång – packa in på rummen, plocka blommor och binda krans",
+                "en": "We get going – move into your rooms, pick flowers and make wreaths"
+              },
+              "where": {
+                "sv": "Gårdens ängar",
+                "en": "The farm’s meadows"
+              }
             },
             {
               "time": "12.00",
-              "what": "Midsommarlunch",
-              "where": "Egen plats"
+              "what": {
+                "sv": "Midsommarlunch",
+                "en": "Midsummer lunch"
+              },
+              "where": {
+                "sv": "Egen plats",
+                "en": "Your own spot"
+              }
             },
             {
               "time": "13.30",
-              "what": "Transport till midsommarstången och dansen",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Traktorer kör till midsommardansen i Pelarne",
+                "en": "Tractors take us to the midsummer dance in Pelarne"
+              },
+              "where": {
+                "sv": "Avfärd från Sommargården",
+                "en": "Departure from Sommargården"
+              }
             },
             {
               "time": "15.30",
-              "what": "Fika",
+              "what": {
+                "sv": "Fika",
+                "en": "Fika (coffee and cake)"
+              },
               "where": "Sommargården"
             },
             {
               "time": "18.30",
-              "what": "Grillkväll",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Grillkväll med kött från gården",
+                "en": "Barbecue evening with meat from the farm"
+              },
+              "where": {
+                "sv": "Herrgården",
+                "en": "The manor"
+              }
             },
             {
               "time": "21.00",
-              "what": "Logdans",
+              "what": {
+                "sv": "Logdans som övergår i fest – öppen bar",
+                "en": "Barn dance that turns into a party – open bar"
+              },
               "where": "Hjortkullen"
             }
           ]
         },
         {
-          "day": "Lördag 22 juni",
+          "day": {
+            "sv": "Lördag 20 juni",
+            "en": "Saturday 20 June"
+          },
           "events": [
             {
               "time": "12.00",
-              "what": "Fotbollsmatch samt grillning",
+              "what": {
+                "sv": "Fotbollsmatch samt grillning",
+                "en": "Football match and barbecue"
+              },
               "where": "Bruksvallen"
             }
           ]
@@ -71,36 +170,91 @@
       ],
       "days": [
         {
-          "day": "Fredag 21 juni",
+          "day": {
+            "sv": "Torsdag 18 juni",
+            "en": "Thursday 18 June"
+          },
+          "events": [
+            {
+              "time": {
+                "sv": "Eftermiddag",
+                "en": "Afternoon"
+              },
+              "what": {
+                "sv": "Dörrarna öppnar – mjukstart på helgen",
+                "en": "Doors open – a soft start to the weekend"
+              },
+              "where": {
+                "sv": "Herrgården, Rostorps gård",
+                "en": "The manor, Rostorps gård"
+              }
+            }
+          ]
+        },
+        {
+          "day": {
+            "sv": "Fredag 19 juni – midsommarafton",
+            "en": "Friday 19 June – Midsummer Eve"
+          },
           "events": [
             {
               "time": "10.00",
-              "what": "Plocka blommor och binda krans",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Vi drar igång – packa in på rummen, plocka blommor och binda krans",
+                "en": "We get going – move into your rooms, pick flowers and make wreaths"
+              },
+              "where": {
+                "sv": "Gårdens ängar",
+                "en": "The farm’s meadows"
+              }
             },
             {
               "time": "12.00",
-              "what": "Midsommarlunch",
-              "where": "Egen plats"
+              "what": {
+                "sv": "Midsommarlunch",
+                "en": "Midsummer lunch"
+              },
+              "where": {
+                "sv": "Egen plats",
+                "en": "Your own spot"
+              }
             },
             {
               "time": "13.30",
-              "what": "Transport till midsommarstången och dansen",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Traktorer kör till midsommardansen i Pelarne",
+                "en": "Tractors take us to the midsummer dance in Pelarne"
+              },
+              "where": {
+                "sv": "Avfärd från Sommargården",
+                "en": "Departure from Sommargården"
+              }
             },
             {
               "time": "15.30",
-              "what": "Fika",
+              "what": {
+                "sv": "Fika",
+                "en": "Fika (coffee and cake)"
+              },
               "where": "Sommargården"
             },
             {
               "time": "18.30",
-              "what": "Grillkväll",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Grillkväll med kött från gården",
+                "en": "Barbecue evening with meat from the farm"
+              },
+              "where": {
+                "sv": "Herrgården",
+                "en": "The manor"
+              }
             },
             {
               "time": "21.00",
-              "what": "Logdans",
+              "what": {
+                "sv": "Logdans som övergår i fest – öppen bar",
+                "en": "Barn dance that turns into a party – open bar"
+              },
               "where": "Hjortkullen"
             }
           ]
@@ -111,21 +265,39 @@
       "connections": "*",
       "days": [
         {
-          "day": "Fredag 21 juni",
+          "day": {
+            "sv": "Fredag 19 juni – midsommarafton",
+            "en": "Friday 19 June – Midsummer Eve"
+          },
           "events": [
             {
               "time": "13.30",
-              "what": "Transport till midsommarstången och dansen",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Traktorer kör till midsommardansen i Pelarne",
+                "en": "Tractors take us to the midsummer dance in Pelarne"
+              },
+              "where": {
+                "sv": "Avfärd från Sommargården",
+                "en": "Departure from Sommargården"
+              }
             },
             {
               "time": "18.30",
-              "what": "Grillkväll",
-              "where": "Sommargården"
+              "what": {
+                "sv": "Grillkväll med kött från gården",
+                "en": "Barbecue evening with meat from the farm"
+              },
+              "where": {
+                "sv": "Herrgården",
+                "en": "The manor"
+              }
             },
             {
               "time": "21.00",
-              "what": "Logdans",
+              "what": {
+                "sv": "Logdans som övergår i fest – öppen bar",
+                "en": "Barn dance that turns into a party – open bar"
+              },
               "where": "Hjortkullen"
             }
           ]
@@ -153,25 +325,52 @@
     "Johan",
     "Elias"
   ],
+  "connectionLabels": {
+    "Lokala": {
+      "sv": "Lokala",
+      "en": "Locals"
+    }
+  },
   "items": [
     {
       "id": "logdans",
-      "label": "Logdans",
-      "question": "Vill du vara med på logdansen?",
-      "when": "Fredag 21.00 · Hjortkullen",
+      "label": {
+        "sv": "Logdans",
+        "en": "Barn dance (logdans)"
+      },
+      "question": {
+        "sv": "Vill du vara med på logdansen?",
+        "en": "Do you want to join the barn dance?"
+      },
+      "when": {
+        "sv": "Fredag 21.00 · Hjortkullen",
+        "en": "Friday 21.00 · Hjortkullen"
+      },
       "price": 130
     },
     {
       "id": "bbq",
-      "label": "Grillkväll",
-      "question": "Vill du vara med på grillkvällen?",
-      "when": "Fredag 18.30 · Sommargården",
+      "label": {
+        "sv": "Grillkväll",
+        "en": "Barbecue evening"
+      },
+      "question": {
+        "sv": "Vill du vara med på grillkvällen?",
+        "en": "Do you want to join the barbecue evening?"
+      },
+      "when": {
+        "sv": "Fredag 18.30 · Herrgården",
+        "en": "Friday 18.30 · The manor"
+      },
       "price": 50
     }
   ],
   "package": {
     "id": "package",
-    "label": "Midsommarpaketet",
+    "label": {
+      "sv": "Midsommarpaketet",
+      "en": "The midsummer package"
+    },
     "price": 350,
     "eligibleConnections": [
       "Elias",
@@ -183,19 +382,31 @@
     "includes": [
       {
         "id": "lunch",
-        "label": "Midsommarlunch"
+        "label": {
+          "sv": "Midsommarlunch",
+          "en": "Midsummer lunch"
+        }
       },
       {
         "id": "bbq",
-        "label": "Grillkväll"
+        "label": {
+          "sv": "Grillkväll",
+          "en": "Barbecue evening"
+        }
       },
       {
         "id": "logdans",
-        "label": "Logdans"
+        "label": {
+          "sv": "Logdans",
+          "en": "Barn dance (logdans)"
+        }
       },
       {
         "id": "breakfast",
-        "label": "Frukost"
+        "label": {
+          "sv": "Frukost",
+          "en": "Breakfast"
+        }
       }
     ]
   }

@@ -34,14 +34,29 @@ function doPost(e) {
   } catch (err) {
     return json({ error: "Ogiltig förfrågan.", status: 400 });
   }
+  const say = (m) => (body.lang === "en" ? ERRORS_EN[m] || m.replace(/^Svara ja eller nej på (.*)\.$/, "Please answer yes or no for $1.") : m);
   try {
     return json(handle(body));
   } catch (err) {
-    if (err && err.userMessage) return json({ error: err.userMessage, status: err.status || 400 });
+    if (err && err.userMessage) return json({ error: say(err.userMessage), status: err.status || 400 });
     console.error(err && err.stack ? err.stack : err);
-    return json({ error: "Något gick fel. Försök igen om en stund.", status: 500 });
+    return json({ error: say("Något gick fel. Försök igen om en stund."), status: 500 });
   }
 }
+
+const ERRORS_EN = {
+  "Anmälan är inte öppnad än (koderna är inte inställda).": "Registration is not open yet.",
+  "Ange koden först.": "Please enter the code first.",
+  "Endast för arrangörer.": "Organisers only.",
+  "Okänd åtgärd.": "Unknown action.",
+  "För många försök. Vänta tio minuter och försök igen.": "Too many attempts. Wait ten minutes and try again.",
+  "Fel kod.": "Wrong code.",
+  "Välj vem du är kopplad till.": "Please choose who you are connected to.",
+  "Skriv ett namn för varje person.": "Please enter a name for each person.",
+  "Skriv en giltig e-postadress.": "Please enter a valid email address.",
+  "Anmälan finns inte.": "Registration not found.",
+  "Något gick fel. Försök igen om en stund.": "Something went wrong. Please try again shortly.",
+};
 
 function handle(body) {
   if (GUEST_CODE === "BYT-MIG" || ADMIN_CODE === "BYT-MIG-ADMIN") fail("Anmälan är inte öppnad än (koderna är inte inställda).", 503);
@@ -131,10 +146,18 @@ function isEligible(cfg, connection) {
   return cfg.package.eligibleConnections.indexOf(connection) >= 0;
 }
 
-function activityLabels(cfg) {
+// Text in config.json is either a plain string or { sv, en }
+function tr(value, lang) {
+  if (value == null) return "";
+  if (typeof value === "string" || Array.isArray(value)) return value;
+  return value[lang || "sv"] || value.sv || "";
+}
+
+// Labels are Swedish in the sheet and the organiser view; emails use the guest's language
+function activityLabels(cfg, lang) {
   const labels = {};
-  cfg.package.includes.forEach((i) => (labels[i.id] = i.label));
-  cfg.items.forEach((i) => (labels[i.id] = i.label));
+  cfg.package.includes.forEach((i) => (labels[i.id] = tr(i.label, lang)));
+  cfg.items.forEach((i) => (labels[i.id] = tr(i.label, lang)));
   return labels;
 }
 
@@ -154,7 +177,7 @@ function price(body, cfg) {
   let perPerson = 0;
   cfg.items.forEach((item) => {
     const answer = body.items ? body.items[item.id] : undefined;
-    if (answer !== true && answer !== false) fail('Svara ja eller nej på "' + item.label + '".');
+    if (answer !== true && answer !== false) fail('Svara ja eller nej på "' + tr(item.label) + '".');
     if (answer) {
       activities.push(item.id);
       perPerson += item.price;
@@ -261,6 +284,7 @@ function register(body, cfg) {
     email,
     phone: clean(body.phone, 40),
     comment: clean(body.comment, 500),
+    lang: body.lang === "en" ? "en" : "sv",
     package: priced.package,
     activities: priced.activities,
     perPerson: priced.perPerson,
@@ -351,6 +375,39 @@ function remove(ref) {
 }
 
 // ---------- bekräftelsemejl ----------
+const MAIL = {
+  sv: {
+    subject: "Bekräftelse: {event} – {ref}",
+    hello: "Hej!",
+    thanksOne: "Tack för din anmälan. Här är en bekräftelse på vad du har anmält.",
+    thanksMany: "Tack för er anmälan. Här är en bekräftelse på vad ni har anmält.",
+    name: "Namn", people: "Anmälda ({n})", connection: "Kopplad till", what: "Anmäld till", toPay: "Att betala", ref: "Referens",
+    noPaid: "Inga betalda aktiviteter",
+    when: "När", where: "Plats", map: "Visa på karta",
+    swishTitle: "Betala med Swish", payBy: "senast {date}", number: "Nummer", amount: "Belopp", message: "Meddelande",
+    programOne: "Ditt program", programMany: "Ert program",
+    questions: "Har du frågor eller vill ändra något? Svara på det här mejlet eller skriv till {email}.",
+    welcome: "Varmt välkommen!",
+  },
+  en: {
+    subject: "Confirmation: {event} – {ref}",
+    hello: "Hi!",
+    thanksOne: "Thank you for registering. Here is a confirmation of what you signed up for.",
+    thanksMany: "Thank you for registering. Here is a confirmation of what you signed up for.",
+    name: "Name", people: "Registered ({n})", connection: "Connected to", what: "Registered for", toPay: "To pay", ref: "Reference",
+    noPaid: "No paid activities",
+    when: "When", where: "Where", map: "Show on map",
+    swishTitle: "Pay with Swish", payBy: "by {date}", number: "Number", amount: "Amount", message: "Message",
+    programOne: "Your programme", programMany: "Your programme",
+    questions: "Questions or changes? Reply to this email or write to {email}.",
+    welcome: "We look forward to seeing you!",
+  },
+};
+
+function fill(s, vars) {
+  return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ""));
+}
+
 function swishMessage(reg) {
   const first = reg.people[0].split(" ")[0];
   return (reg.ref + " " + first + (reg.count > 1 ? " +" + (reg.count - 1) : ""))
@@ -363,15 +420,21 @@ function esc(s) {
 }
 
 function sendConfirmation(reg, cfg) {
-  const labels = activityLabels(cfg);
+  const lang = reg.lang === "en" ? "en" : "sv";
+  const m = MAIL[lang];
+  const labels = activityLabels(cfg, lang);
   const several = reg.count > 1;
-  const what = reg.package
-    ? cfg.package.label + " (" + reg.activities.map((a) => labels[a]).join(", ") + ")"
-    : reg.activities.map((a) => labels[a]).join(", ") || "Inga betalda aktiviteter";
+  const list = reg.activities.map((a) => labels[a]).join(", ");
+  const what = reg.package ? tr(cfg.package.label, lang) + " (" + list + ")" : list || m.noPaid;
   const toPay = (several ? reg.count + " × " + reg.perPerson + " kr = " : "") + reg.total + " kr";
   const swish = cfg.swish || {};
+  const details = cfg.details || {};
+  const payBy = details.payBy ? " " + fill(m.payBy, { date: tr(details.payBy, lang) }) : "";
   const message = swishMessage(reg);
   const program = programFor(cfg, reg.connection);
+  const event = tr(cfg.eventName, lang);
+  const contact = cfg.contactEmail || "";
+  const connection = tr((cfg.connectionLabels || {})[reg.connection], lang) || reg.connection;
   const green = "#1e7a32";
 
   const row = (k, v) =>
@@ -379,67 +442,75 @@ function sendConfirmation(reg, cfg) {
 
   let html =
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2a1f;max-width:560px;margin:0 auto;line-height:1.5">' +
-    '<h1 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:28px;margin:0 0 4px">' + esc(cfg.eventName) + "</h1>" +
+    '<h1 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:28px;margin:0 0 4px">' + esc(event) + "</h1>" +
     '<p style="margin:0 0 20px;color:#5d6b5d">' + esc(cfg.venue) + "</p>" +
-    "<p>Hej!</p>" +
-    "<p>Tack för " + (several ? "er anmälan" : "din anmälan") + ". Här är en bekräftelse på vad " + (several ? "ni" : "du") + " har anmält.</p>" +
+    "<p>" + m.hello + "</p>" +
+    "<p>" + (several ? m.thanksMany : m.thanksOne) + "</p>" +
     '<table style="border-collapse:collapse;margin:12px 0 20px">' +
-    row(several ? "Anmälda (" + reg.count + ")" : "Namn", reg.people.map(esc).join("<br>")) +
-    row("Kopplad till", esc(reg.connection)) +
-    row("Anmäld till", esc(what)) +
-    row("Att betala", esc(toPay)) +
-    row("Referens", esc(reg.ref)) +
+    row(several ? fill(m.people, { n: reg.count }) : m.name, reg.people.map(esc).join("<br>")) +
+    row(m.connection, esc(connection)) +
+    row(m.what, esc(what)) +
+    row(m.toPay, esc(toPay)) +
+    row(m.ref, esc(reg.ref)) +
+    (details.when ? row(m.when, esc(tr(details.when, lang))) : "") +
+    (details.place
+      ? row(m.where, esc(tr(details.place, lang)) + (details.mapUrl ? ' – <a href="' + esc(details.mapUrl) + '" style="color:' + green + '">' + m.map + "</a>" : ""))
+      : "") +
     "</table>";
 
   if (reg.total > 0 && swish.number) {
     html +=
       '<div style="background:#f1f7ef;border:1px solid #d3e6cd;border-radius:10px;padding:14px 16px;margin:0 0 20px">' +
-      '<p style="margin:0 0 8px;font-weight:bold">Betala med Swish – nu eller senare</p>' +
+      '<p style="margin:0 0 8px;font-weight:bold">' + esc(m.swishTitle + payBy) + "</p>" +
       '<table style="border-collapse:collapse">' +
-      row("Nummer", esc(swish.display || swish.number)) +
-      row("Belopp", esc(reg.total + " kr")) +
-      row("Meddelande", esc(message)) +
+      row(m.number, esc(swish.display || swish.number)) +
+      row(m.amount, esc(reg.total + " kr")) +
+      row(m.message, esc(message)) +
       "</table></div>";
   }
 
   if (program) {
-    html += '<h2 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:22px;margin:0 0 4px">' + (several ? "Ert" : "Ditt") + " program</h2>";
-    if (cfg.programIntro) html += '<p style="margin:0 0 8px;color:#5d6b5d">' + esc(cfg.programIntro) + "</p>";
+    html += '<h2 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:22px;margin:0 0 4px">' + (several ? m.programMany : m.programOne) + "</h2>";
+    if (cfg.programIntro) html += '<p style="margin:0 0 8px;color:#5d6b5d">' + esc(tr(cfg.programIntro, lang)) + "</p>";
     program.days.forEach((d) => {
-      html += '<p style="margin:14px 0 4px;font-weight:bold">' + esc(d.day) + '</p><table style="border-collapse:collapse">';
+      html += '<p style="margin:14px 0 4px;font-weight:bold">' + esc(tr(d.day, lang)) + '</p><table style="border-collapse:collapse">';
       d.events.forEach((e) => {
         html +=
-          '<tr><td style="padding:4px 14px 4px 0;color:' + green + ';font-weight:bold;vertical-align:top">' + esc(e.time) + "</td>" +
-          '<td style="padding:4px 0">' + esc(e.what) + '<br><span style="color:#5d6b5d;font-size:13px">' + esc(e.where) + "</span></td></tr>";
+          '<tr><td style="padding:4px 14px 4px 0;color:' + green + ';font-weight:bold;vertical-align:top;white-space:nowrap">' + esc(tr(e.time, lang)) + "</td>" +
+          '<td style="padding:4px 0">' + esc(tr(e.what, lang)) + '<br><span style="color:#5d6b5d;font-size:13px">' + esc(tr(e.where, lang)) + "</span></td></tr>";
       });
       html += "</table>";
     });
   }
 
   html +=
-    '<p style="margin-top:24px">Har du frågor eller vill ändra något? Svara på det här mejlet.</p>' +
-    "<p>Varmt välkommen!</p></div>";
+    '<p style="margin-top:24px">' + esc(fill(m.questions, { email: contact })).replace(esc(contact), contact ? '<a href="mailto:' + esc(contact) + '" style="color:' + green + '">' + esc(contact) + "</a>" : "") + "</p>" +
+    "<p>" + m.welcome + "</p></div>";
 
   const text = [
-    "Tack för " + (several ? "er anmälan" : "din anmälan") + " till " + cfg.eventName + ".",
+    (several ? m.thanksMany : m.thanksOne),
     "",
-    (several ? "Anmälda: " : "Namn: ") + reg.people.join(", "),
-    "Kopplad till: " + reg.connection,
-    "Anmäld till: " + what,
-    "Att betala: " + toPay,
-    "Referens: " + reg.ref,
-    reg.total > 0 && swish.number ? "\nSwish: " + (swish.display || swish.number) + ", " + reg.total + " kr, meddelande: " + message : "",
+    (several ? fill(m.people, { n: reg.count }) : m.name) + ": " + reg.people.join(", "),
+    m.connection + ": " + connection,
+    m.what + ": " + what,
+    m.toPay + ": " + toPay,
+    m.ref + ": " + reg.ref,
+    details.when ? m.when + ": " + tr(details.when, lang) : "",
+    details.place ? m.where + ": " + tr(details.place, lang) + (details.mapUrl ? " (" + details.mapUrl + ")" : "") : "",
+    reg.total > 0 && swish.number ? "\n" + m.swishTitle + payBy + ": " + (swish.display || swish.number) + ", " + reg.total + " kr, " + m.message.toLowerCase() + ": " + message : "",
     "",
-    "Har du frågor eller vill ändra något? Svara på det här mejlet.",
-  ].join("\n");
+    fill(m.questions, { email: contact }),
+  ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
 
-  MailApp.sendEmail({
+  const mail = {
     to: reg.email,
-    subject: "Bekräftelse: " + cfg.eventName + " – " + reg.ref,
+    subject: fill(m.subject, { event, ref: reg.ref }),
     body: text,
     htmlBody: html,
-    name: cfg.eventName,
-  });
+    name: event,
+  };
+  if (contact) mail.replyTo = contact;
+  MailApp.sendEmail(mail);
 }
 
 // ---------- hjälpfunktioner ----------

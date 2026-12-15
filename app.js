@@ -1,6 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+let lastReg = null; // the registration shown on the thank-you page, so it can be re-rendered in another language
 
 function show(id) {
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", s !== id);
@@ -8,12 +9,24 @@ function show(id) {
   renderProgram(id === "login" ? "" : $("connection").value);
 }
 
-function renderDescription() {
-  $("description").innerHTML = (config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-  $("about").classList.toggle("hidden", !(config.description || []).length);
+// ---------- about / facts ----------
+function renderAbout() {
+  const d = config.details || {};
+  const facts = [
+    d.hosts && [t("facts.hosts"), escapeHtml(d.hosts)],
+    d.when && [t("facts.when"), escapeHtml(tr(d.when))],
+    d.place && [
+      t("facts.where"),
+      escapeHtml(tr(d.place)) + (d.mapUrl ? ` <a href="${escapeHtml(d.mapUrl)}" target="_blank" rel="noopener">${t("facts.map")}</a>` : ""),
+    ],
+    d.payBy && [t("facts.payBy"), escapeHtml(tr(d.payBy))],
+    d.private && [t("facts.private"), escapeHtml(tr(d.private))],
+  ].filter(Boolean);
+  $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("description").innerHTML = tr(config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
 }
 
-// The program depends on who the guest is connected to
+// ---------- program (depends on who the guest is connected to) ----------
 function programFor(connection) {
   return (config.programs || []).find((p) => p.connections === "*" || p.connections.includes(connection));
 }
@@ -22,27 +35,31 @@ function renderProgram(connection) {
   const program = connection && config ? programFor(connection) : null;
   $("program").classList.toggle("hidden", !program);
   if (!program) return;
-  $("program-intro").textContent = config.programIntro || "";
+  $("program-intro").textContent = tr(config.programIntro);
   $("program-days").innerHTML = program.days
     .map(
-      (d) => `<h3 class="day">${escapeHtml(d.day)}</h3>
+      (d) => `<h3 class="day">${escapeHtml(tr(d.day))}</h3>
       <ol class="schedule">${d.events
         .map(
-          (e) => `<li><span class="time">${escapeHtml(e.time)}</span><span class="what">${escapeHtml(e.what)}<span class="where">${escapeHtml(e.where)}</span></span></li>`
+          (e) =>
+            `<li><span class="time">${escapeHtml(tr(e.time))}</span><span class="what">${escapeHtml(tr(e.what))}<span class="where">${escapeHtml(tr(e.where))}</span></span></li>`
         )
         .join("")}</ol>`
     )
     .join("");
 }
 
+// ---------- start / login ----------
 async function start() {
+  applyStatic();
   try {
     await loadConfig();
   } catch (e) {
-    $("login-error").textContent = e.message;
+    $("login-error").textContent = t("err.config");
     return show("login");
   }
-  if (!config.apiUrl) $("login-error").textContent = "Anmälan är inte öppnad än.";
+  setContact();
+  if (!config.apiUrl) $("login-error").textContent = t("err.notOpen");
   let role = null;
   if (getToken()) {
     try {
@@ -58,68 +75,93 @@ async function start() {
   showForm();
 }
 
+function setContact() {
+  if (!config.contactEmail) return;
+  $("contact-email").textContent = config.contactEmail;
+  $("contact-email").href = "mailto:" + config.contactEmail;
+}
+
 function showForm() {
   buildForm();
-  renderDescription();
+  renderAbout();
   show("register");
 }
 
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("login-error").textContent = "";
+  const btn = $("login-form").querySelector("button");
   try {
-    $("login-form").querySelector("button").disabled = true;
+    btn.disabled = true;
     const role = await login($("code").value);
     if (role === "admin") return (location.href = "admin.html");
     showForm();
   } catch (err) {
     $("login-error").textContent = err.message;
   } finally {
-    $("login-form").querySelector("button").disabled = false;
+    btn.disabled = false;
   }
 });
 
 // ---------- form ----------
 function yesNo(name) {
   return `<div class="choice">
-    <label><input type="radio" name="${name}" value="yes"><span>Ja</span></label>
-    <label><input type="radio" name="${name}" value="no"><span>Nej</span></label>
+    <label><input type="radio" name="${name}" value="yes"><span>${t("reg.yes")}</span></label>
+    <label><input type="radio" name="${name}" value="no"><span>${t("reg.no")}</span></label>
   </div>`;
 }
 function radioValue(name) {
   const el = document.querySelector(`input[name="${name}"]:checked`);
   return el ? el.value === "yes" : null;
 }
+function connectionLabel(c) {
+  return tr((config.connectionLabels || {})[c]) || c;
+}
 
 function buildForm() {
+  // keep what has been filled in when the form is rebuilt (e.g. after switching language)
+  const keep = {
+    count: $("count").value,
+    connection: $("connection").value,
+    answers: Object.fromEntries(config.items.map((i) => [i.id, radioValue("item-" + i.id)])),
+  };
+
   const count = $("count");
   count.length = 0;
-  for (let n = 1; n <= (config.maxPeople || 15); n++) count.add(new Option(n === 1 ? "1 person" : `${n} personer`, n));
-  renderNames();
+  for (let n = 1; n <= (config.maxPeople || 15); n++) count.add(new Option(n === 1 ? t("reg.countOne") : t("reg.countMany", { n }), n));
+  if (keep.count) count.value = keep.count;
 
   const sel = $("connection");
   sel.length = 1;
-  for (const c of config.connections) sel.add(new Option(c, c));
+  sel.options[0].textContent = t("reg.choose");
+  for (const c of config.connections) sel.add(new Option(connectionLabel(c), c));
+  sel.value = keep.connection || "";
 
-  $("package-price").textContent = `${config.package.price} kr per person`;
-  $("package-includes").innerHTML = config.package.includes.map((i) => `<li>${escapeHtml(i.label)}</li>`).join("");
+  $("package-label").textContent = tr(config.package.label);
+  $("package-price").textContent = t("reg.packagePrice", { price: config.package.price });
+  $("package-includes").innerHTML = config.package.includes.map((i) => `<li>${escapeHtml(tr(i.label))}</li>`).join("");
 
   $("items").innerHTML = config.items
     .map(
       (i) => `<div class="question item-q hidden">
-        <div class="q">${escapeHtml(i.question || i.label)} <span class="price">${i.price} kr</span></div>
-        ${i.when ? `<div class="when">${escapeHtml(i.when)}</div>` : ""}
+        <div class="q">${escapeHtml(tr(i.question) || tr(i.label))} <span class="price">${i.price} kr</span></div>
+        ${i.when ? `<div class="when">${escapeHtml(tr(i.when))}</div>` : ""}
         ${yesNo("item-" + i.id)}
       </div>`
     )
     .join("");
+  for (const [id, v] of Object.entries(keep.answers)) {
+    if (v === null) continue;
+    const el = document.querySelector(`input[name="item-${id}"][value="${v ? "yes" : "no"}"]`);
+    if (el) el.checked = true;
+  }
 
   if (!buildForm.bound) {
     $("reg-form").addEventListener("change", update);
     $("count").addEventListener("change", renderNames);
     buildForm.bound = true;
   }
-  update();
+  renderNames();
 }
 
 // One name field per person; keeps what has already been typed
@@ -128,8 +170,8 @@ function renderNames() {
   const box = $("names");
   const typed = [...box.querySelectorAll("input")].map((i) => i.value);
   box.innerHTML = Array.from({ length: n }, (_, i) => {
-    const label = n === 1 ? "För- och efternamn" : `Person ${i + 1} – för- och efternamn`;
-    return `<label class="field" for="person-${i}">${label}</label>
+    const label = n === 1 ? t("reg.nameOne") : t("reg.nameMany", { i: i + 1 });
+    return `<label class="field" for="person-${i}">${escapeHtml(label)}</label>
       <input id="person-${i}" type="text" autocomplete="${i === 0 ? "name" : "off"}" value="${escapeHtml(typed[i] || "")}">`;
   }).join("");
   update();
@@ -149,7 +191,7 @@ function update() {
   const eligible = connection && isEligible();
 
   $("package-q").classList.toggle("hidden", !eligible);
-  $("package-who").textContent = connection;
+  $("package-who").textContent = t("reg.packageWho", { who: connectionLabel(connection) });
   renderProgram(connection);
   // Package guests get the package only; everyone else chooses activities one by one.
   const showItems = connection && !eligible;
@@ -158,7 +200,7 @@ function update() {
 
   const n = peopleCount();
   $("group-note").classList.toggle("hidden", n === 1 || !connection || eligible);
-  $("group-note").textContent = `Svaren nedan gäller alla ${n} personer. Ska ni välja olika? Gör då en anmälan per grupp med samma val.`;
+  $("group-note").textContent = t("reg.groupNote", { n });
   const per = perPersonPrice();
   $("calc").textContent = n > 1 ? `${n} × ${per} kr = ` : "";
   $("total").textContent = `${per * n} kr`;
@@ -182,66 +224,71 @@ $("reg-form").addEventListener("submit", async (e) => {
     comment: $("comment").value,
     package: isEligible(),
     items: {},
+    lang: LANG,
   };
-  if (body.people.some((n) => !n)) return (err.textContent = body.people.length > 1 ? "Skriv ett namn för varje person." : "Skriv ditt namn.");
-  if (!body.connection) return (err.textContent = "Välj vem du är kopplad till.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return (err.textContent = "Skriv en giltig e-postadress så att vi kan skicka en bekräftelse.");
+  if (body.people.some((n) => !n)) return (err.textContent = t(body.people.length > 1 ? "err.nameMany" : "err.nameOne"));
+  if (!body.connection) return (err.textContent = t("err.connection"));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return (err.textContent = t("err.email"));
   if (!body.package) {
     for (const i of config.items) {
       const v = radioValue("item-" + i.id);
-      if (v === null) return (err.textContent = `Svara ja eller nej på ${i.label}.`);
+      if (v === null) return (err.textContent = t("err.answer", { item: tr(i.label) }));
       body.items[i.id] = v;
     }
   }
 
   $("submit").disabled = true;
+  $("submit").textContent = t("reg.sending");
   try {
-    $("submit").textContent = "Skickar…";
-    const reg = await api("register", body);
-    showReceipt(reg);
+    showReceipt(await api("register", body));
   } catch (ex) {
     if (ex.status === 401) return show("login");
     err.textContent = ex.message;
   } finally {
     $("submit").disabled = false;
-    $("submit").textContent = "Skicka anmälan";
+    $("submit").textContent = t("reg.submit");
   }
 });
 
+// ---------- thank-you page ----------
 function showReceipt(reg) {
+  lastReg = reg;
+  renderReceipt();
+  show("done");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReceipt() {
+  const reg = lastReg;
   const labels = {};
-  for (const i of config.package.includes) labels[i.id] = i.label;
-  for (const i of config.items) labels[i.id] = i.label;
-  const what = reg.package
-    ? `${config.package.label}: ${reg.activities.map((a) => labels[a]).join(", ")}`
-    : reg.activities.map((a) => labels[a]).join(", ") || "Inga betalda aktiviteter";
+  for (const i of config.package.includes) labels[i.id] = tr(i.label);
+  for (const i of config.items) labels[i.id] = tr(i.label);
+  const list = reg.activities.map((a) => labels[a]).join(", ");
+  const what = reg.package ? `${tr(config.package.label)}: ${list}` : list || t("done.noPaid");
 
   const people = reg.people || [reg.name];
   const several = people.length > 1;
-  $("done-title").textContent = several ? "Tack – ni är anmälda! 🌼" : "Tack – du är anmäld! 🌼";
+  $("done-title").textContent = t(several ? "done.titleMany" : "done.titleOne");
   $("receipt").innerHTML = `
-    <dt>${several ? `Anmälda (${people.length} personer)` : "Namn"}</dt><dd>${people.map(escapeHtml).join("<br>")}</dd>
-    <dt>Kopplad till</dt><dd>${escapeHtml(reg.connection)}</dd>
-    <dt>${several ? "Ni är anmälda till" : "Du är anmäld till"}</dt><dd>${escapeHtml(what)}</dd>
-    <dt>Att betala</dt><dd>${several ? `${people.length} × ${reg.perPerson} kr = ` : ""}${reg.total} kr</dd>
-    <dt>Referens</dt><dd>${escapeHtml(reg.ref)}</dd>`;
-  $("email-note").textContent = reg.emailSent
-    ? `Vi har skickat en bekräftelse till ${reg.email}. Hittar du den inte? Titta i skräpposten.`
-    : `Anmälan är sparad, men bekräftelsemejlet till ${reg.email} gick inte att skicka. Spara referensen ovan.`;
+    <dt>${several ? t("done.people", { n: people.length }) : t("done.name")}</dt><dd>${people.map(escapeHtml).join("<br>")}</dd>
+    <dt>${t("done.connection")}</dt><dd>${escapeHtml(connectionLabel(reg.connection))}</dd>
+    <dt>${t(several ? "done.whatMany" : "done.whatOne")}</dt><dd>${escapeHtml(what)}</dd>
+    <dt>${t("done.toPay")}</dt><dd>${several ? `${people.length} × ${reg.perPerson} kr = ` : ""}${reg.total} kr</dd>
+    <dt>${t("done.ref")}</dt><dd>${escapeHtml(reg.ref)}</dd>`;
+  $("email-note").textContent = t(reg.emailSent ? "done.emailSent" : "done.emailFailed", { email: reg.email });
   $("email-note").classList.toggle("warn", !reg.emailSent);
 
   const message = swishMessage(reg);
   const swish = config.swish || {};
+  const payBy = config.details && config.details.payBy;
   $("payment").classList.toggle("hidden", !swish.number || reg.total === 0);
+  $("swish-later").textContent = payBy ? t("swish.payBy", { date: tr(payBy) }) : t("swish.later");
   $("swish-link").href = swishLink(swish.number, reg.total, message);
   $("swish-amount").textContent = `${reg.total} kr`;
   $("swish-number").textContent = swish.display || swish.number || "";
   $("swish-number-raw").textContent = swish.number || "";
   $("swish-sum").textContent = `${reg.total} kr`;
   $("swish-msg").textContent = message;
-  $("payment-info").textContent = config.paymentInfo || "";
-  show("done");
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Swish allows max 50 characters and a limited character set in the message
@@ -268,11 +315,11 @@ document.querySelectorAll("[data-copy]").forEach((btn) =>
     const text = $(btn.dataset.copy).textContent;
     try {
       await navigator.clipboard.writeText(text);
-      btn.textContent = "Kopierat!";
+      btn.textContent = t("copied");
     } catch {
-      btn.textContent = "Markera och kopiera";
+      btn.textContent = t("copyFail");
     }
-    setTimeout(() => (btn.textContent = "Kopiera"), 2000);
+    setTimeout(() => (btn.textContent = t("copy")), 2000);
   })
 );
 
@@ -286,5 +333,44 @@ $("another").addEventListener("click", () => {
   $("count").focus();
 });
 
+// ---------- language ----------
+$("lang-toggle").addEventListener("click", () => setLang(LANG === "sv" ? "en" : "sv"));
+
+document.addEventListener("langchange", () => {
+  if (!config) return;
+  const errors = [$("login-error"), $("reg-error")];
+  errors.forEach((e) => (e.textContent = ""));
+  if (!config.apiUrl) $("login-error").textContent = t("err.notOpen");
+  if (!$("register").classList.contains("hidden") || !$("done").classList.contains("hidden")) {
+    buildForm();
+    renderAbout();
+    renderProgram($("connection").value);
+  }
+  if (lastReg && !$("done").classList.contains("hidden")) renderReceipt();
+});
+
+// ---------- gallery ----------
+const photos = [...document.querySelectorAll("#gallery button")];
+let current = 0;
+function openPhoto(i) {
+  current = (i + photos.length) % photos.length;
+  const btn = photos[current];
+  const img = btn.querySelector("img");
+  $("lightbox-img").src = btn.dataset.full;
+  $("lightbox-img").alt = img.alt;
+  $("lightbox-caption").textContent = img.alt;
+  if (!$("lightbox").open) $("lightbox").showModal();
+}
+photos.forEach((btn, i) => btn.addEventListener("click", () => openPhoto(i)));
+$("lb-close").addEventListener("click", () => $("lightbox").close());
+$("lb-prev").addEventListener("click", () => openPhoto(current - 1));
+$("lb-next").addEventListener("click", () => openPhoto(current + 1));
+$("lightbox").addEventListener("click", (e) => {
+  if (e.target === $("lightbox")) $("lightbox").close();
+});
+$("lightbox").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") openPhoto(current - 1);
+  if (e.key === "ArrowRight") openPhoto(current + 1);
+});
 
 start();

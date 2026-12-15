@@ -9,10 +9,11 @@
 </head>
 <body>
   <header class="hero" style="--hero: url('images/hage.jpg')">
+    <button type="button" class="lang-toggle" id="lang-toggle" data-i18n="lang.switch" data-i18n-aria="lang.switchLabel">English</button>
     <div class="hero-text">
       <img class="logo" src="images/logo-badge.png" alt="Midsommar på Rostorp – sedan 1977" width="132" height="132">
-      <p class="welcome">Varmt välkommen till</p>
-      <h1>Midsommar på Rostorp</h1>
+      <p class="welcome" data-i18n="hero.welcome">Varmt välkommen till</p>
+      <h1 data-i18n="hero.title">Midsommar på Rostorp</h1>
       <p class="venue">Rostorps Gård, Vimmerby</p>
     </div>
   </header>
@@ -20,99 +21,123 @@
   <main>
     <!-- Steg 1: kod -->
     <section id="login" class="card hidden">
-      <h2>Det här är ett privat firande</h2>
-      <p class="hint">Skriv in koden du fått i inbjudan.</p>
+      <h2 data-i18n="login.title">Det här är ett privat firande</h2>
+      <p class="hint" data-i18n="login.hint">Skriv in koden du fått i inbjudan.</p>
       <form id="login-form">
-        <label class="field" for="code">Kod</label>
+        <label class="field" for="code" data-i18n="login.code">Kod</label>
         <input id="code" type="password" autocomplete="off" required>
-        <div class="actions"><button type="submit">Fortsätt</button></div>
+        <div class="actions"><button type="submit" data-i18n="login.submit">Fortsätt</button></div>
         <div class="error" id="login-error"></div>
       </form>
     </section>
 
     <!-- Om firandet (visas efter koden) -->
     <section id="about" class="card about hidden">
-      <h2>Om firandet</h2>
+      <h2 data-i18n="about.title">Om firandet</h2>
+      <dl class="facts" id="facts"></dl>
       <div id="description"></div>
     </section>
 
     <!-- Steg 2: anmälan -->
     <section id="register" class="card hidden">
-      <h2>Din anmälan</h2>
+      <h2 data-i18n="reg.title">Din anmälan</h2>
       <form id="reg-form" novalidate>
-        <label class="field" for="count">Hur många personer vill du anmäla?</label>
+        <label class="field" for="count" data-i18n="reg.count">Hur många personer vill du anmäla?</label>
         <select id="count"></select>
 
         <div id="names"></div>
 
-        <label class="field" for="connection">Vem är du kopplad till?</label>
+        <label class="field" for="connection" data-i18n="reg.connection">Vem är du kopplad till?</label>
         <select id="connection" required>
-          <option value="">Välj…</option>
+          <option value="" data-i18n="reg.choose">Välj…</option>
         </select>
         <p class="hint hidden" id="group-note"></p>
 
         <div id="package-q" class="question hidden">
-          <div class="q">Midsommarpaketet <span class="price" id="package-price"></span></div>
-          <p class="hint">Ni som är kopplade till <span id="package-who"></span> anmäls till hela paketet. I paketet ingår:</p>
+          <div class="q"><span id="package-label"></span> <span class="price" id="package-price"></span></div>
+          <p class="hint" id="package-who"></p>
           <ul class="includes" id="package-includes"></ul>
         </div>
 
         <div id="items"></div>
 
         <div id="extra" class="hidden">
-          <label class="field" for="email">E-post <span class="hint">(dit skickar vi bekräftelsen)</span></label>
+          <label class="field" for="email"><span data-i18n="reg.email">E-post</span> <span class="hint" data-i18n="reg.emailHint">(dit skickar vi bekräftelsen)</span></label>
           <input id="email" type="email" autocomplete="email" inputmode="email" required>
-          <label class="field" for="phone">Telefon <span class="hint">(valfritt)</span></label>
+          <label class="field" for="phone"><span data-i18n="reg.phone">Telefon</span> <span class="hint" data-i18n="reg.optional">(valfritt)</span></label>
           <input id="phone" type="tel" autocomplete="tel">
-          <label class="field" for="comment">Allergier eller övrigt <span class="hint">(valfritt)</span></label>
+          <label class="field" for="comment"><span data-i18n="reg.comment">Allergier eller övrigt</span> <span class="hint" data-i18n="reg.optional">(valfritt)</span></label>
           <textarea id="comment"></textarea>
 
-          <div class="total"><span>Att betala</span><span><span class="calc" id="calc"></span><span class="price" id="total">0 kr</span></span></div>
+          <div class="total"><span data-i18n="reg.toPay">Att betala</span><span><span class="calc" id="calc"></span><span class="price" id="total">0 kr</span></span></div>
         </div>
 
-        <div class="actions"><button type="submit" id="submit">Skicka anmälan</button></div>
+        <div class="actions"><button type="submit" id="submit" data-i18n="reg.submit">Skicka anmälan</button></div>
         <div class="error" id="reg-error"></div>
       </form>
     </section>
 
     <!-- Steg 3: bekräftelse -->
     <section id="done" class="card hidden">
-      <h2 id="done-title">Tack – ni är anmälda! 🌼</h2>
+      <h2 id="done-title"></h2>
       <dl class="receipt" id="receipt"></dl>
       <p class="email-note" id="email-note"></p>
 
       <div id="payment" class="swish hidden">
-        <h3>Betala med Swish</h3>
-        <p class="hint">Du kan betala nu eller senare.</p>
-        <a class="swish-btn" id="swish-link" href="#">Öppna Swish och betala <span id="swish-amount"></span></a>
-        <p class="hint">Knappen öppnar Swish-appen med belopp och meddelande ifyllt. Fungerar det inte, eller sitter du vid en dator, swisha manuellt:</p>
+        <h3 data-i18n="swish.title">Betala med Swish</h3>
+        <p class="hint" id="swish-later"></p>
+        <a class="swish-btn" id="swish-link" href="#"><span data-i18n="swish.button">Öppna Swish och betala</span> <span id="swish-amount"></span></a>
+        <p class="hint" data-i18n="swish.manualHint">Knappen öppnar Swish-appen med belopp och meddelande ifyllt. Fungerar det inte, eller sitter du vid en dator, swisha manuellt:</p>
         <dl class="swish-manual">
-          <dt>Nummer</dt><dd><span id="swish-number"></span> <button type="button" class="small secondary" data-copy="swish-number-raw">Kopiera</button></dd>
-          <dt>Belopp</dt><dd><span id="swish-sum"></span></dd>
-          <dt>Meddelande</dt><dd><span id="swish-msg"></span> <button type="button" class="small secondary" data-copy="swish-msg">Kopiera</button></dd>
+          <dt data-i18n="swish.number">Nummer</dt><dd><span id="swish-number"></span> <button type="button" class="small secondary" data-copy="swish-number-raw" data-i18n="copy">Kopiera</button></dd>
+          <dt data-i18n="swish.amount">Belopp</dt><dd><span id="swish-sum"></span></dd>
+          <dt data-i18n="swish.message">Meddelande</dt><dd><span id="swish-msg"></span> <button type="button" class="small secondary" data-copy="swish-msg" data-i18n="copy">Kopiera</button></dd>
         </dl>
         <span id="swish-number-raw" class="hidden"></span>
-        <p id="payment-info" class="hint"></p>
       </div>
 
       <div class="actions">
-        <button id="another">Gör en till anmälan</button>
+        <button id="another" data-i18n="done.another">Gör en till anmälan</button>
       </div>
     </section>
 
     <!-- Programmet (beror på vem gästen är kopplad till) -->
     <section id="program" class="card hidden">
-      <h2>Ditt program</h2>
+      <h2 data-i18n="program.title">Ditt program</h2>
       <p class="hint" id="program-intro"></p>
       <div id="program-days"></div>
     </section>
-
-    <div class="photos">
-      <img src="images/langbord.jpg" alt="Långbord med gäster under stora träd">
-      <img src="images/traktor.jpg" alt="Traktor med släp fullt av festklädda gäster">
-    </div>
   </main>
 
+  <!-- Bilder från tidigare år -->
+  <section class="gallery-wrap" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-i18n="gallery.title">Från tidigare år</h2>
+    <div class="gallery" id="gallery">
+      <figure><button type="button" data-full="images/stangen.jpg"><img src="images/stangen.jpg" loading="lazy" width="1200" height="800" data-i18n-alt="gallery.stangen" alt="Midsommarstången bärs fram"></button><figcaption data-i18n="gallery.stangen">Midsommarstången bärs fram</figcaption></figure>
+      <figure><button type="button" data-full="images/dans.jpg"><img src="images/dans.jpg" loading="lazy" width="1200" height="955" data-i18n-alt="gallery.dans" alt="Dans kring stången"></button><figcaption data-i18n="gallery.dans">Dans kring stången</figcaption></figure>
+      <figure><button type="button" data-full="images/langbord.jpg"><img src="images/langbord.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.langbord" alt="Långbordet under träden"></button><figcaption data-i18n="gallery.langbord">Långbordet under träden</figcaption></figure>
+      <figure><button type="button" data-full="images/picknick.jpg"><img src="images/picknick.jpg" loading="lazy" width="1200" height="811" data-i18n-alt="gallery.picknick" alt="Picknick i skogsbrynet"></button><figcaption data-i18n="gallery.picknick">Picknick i skogsbrynet</figcaption></figure>
+      <figure><button type="button" data-full="images/traktor.jpg"><img src="images/traktor.jpg" loading="lazy" width="1200" height="752" data-i18n-alt="gallery.traktor" alt="Traktorfärd till dansen"></button><figcaption data-i18n="gallery.traktor">Traktorfärd till dansen</figcaption></figure>
+      <figure><button type="button" data-full="images/grill.jpg"><img src="images/grill.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.grill" alt="Grillkväll vid gården"></button><figcaption data-i18n="gallery.grill">Grillkväll vid gården</figcaption></figure>
+      <figure><button type="button" data-full="images/ladan.jpg"><img src="images/ladan.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.ladan" alt="Kvällen vid ladan"></button><figcaption data-i18n="gallery.ladan">Kvällen vid ladan</figcaption></figure>
+      <figure><button type="button" data-full="images/logdans.jpg"><img src="images/logdans.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.logdans" alt="Logdans i ladan"></button><figcaption data-i18n="gallery.logdans">Logdans i ladan</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="contact">
+    <img src="images/logo-badge.png" alt="" width="56" height="56">
+    <p><span data-i18n="contact.text">Frågor? Hör av dig till</span> <a id="contact-email" href="mailto:filip.joha46@gmail.com">filip.joha46@gmail.com</a></p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-caption"></p>
+    <button type="button" class="lb-btn lb-close" id="lb-close" data-i18n-aria="gallery.close" aria-label="Stäng">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" data-i18n-aria="gallery.prev" aria-label="Föregående bild">‹</button>
+    <button type="button" class="lb-btn lb-next" id="lb-next" data-i18n-aria="gallery.next" aria-label="Nästa bild">›</button>
+  </dialog>
+
+  <script src="i18n.js"></script>
   <script src="api.js"></script>
   <script src="app.js"></script>
 </body>
