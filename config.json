@@ -320,15 +320,15 @@
     "Gustav",
     "Per & Elisabeth",
     "Lasse & Karin",
-    "Lokala",
+    "Lokala familjevänner",
     "Ola & Anna Carin",
     "Johan",
     "Elias"
   ],
   "connectionLabels": {
-    "Lokala": {
-      "sv": "Lokala",
-      "en": "Locals"
+    "Lokala familjevänner": {
+      "sv": "Lokala familjevänner",
+      "en": "Local family friends"
     }
   },
   "items": [
