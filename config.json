@@ -8,7 +8,6 @@
   "venue": "Rostorps Gård, Vimmerby",
   "contactEmail": "filip.joha46@gmail.com",
   "details": {
-    "hosts": "Filip & Emma Johansson",
     "place": {
       "sv": "Rostorps gård, Lönneberga (Vimmerby kommun), Kalmar län",
       "en": "Rostorps gård, Lönneberga (Vimmerby municipality), Kalmar County, Sweden"
@@ -21,10 +20,6 @@
     "payBy": {
       "sv": "31 maj",
       "en": "31 May"
-    },
-    "private": {
-      "sv": "Privat – endast för inbjudna",
-      "en": "Private – invited guests only"
     }
   },
   "description": {
