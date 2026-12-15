@@ -26,14 +26,14 @@
     "sv": [
       "Efter förra årets succé ser vi verkligen fram emot en ännu större och bättre midsommar i år! Firandet hålls på Rostorps gård tillsammans med cirka 100–150 vänner och släkt till familjen Johansson.",
       "På midsommarafton, fredag den 25 juni, plockar vi blommor och klär midsommarstången. Traktorer med släp kör oss till och från midsommardansen i Pelarne, så att alla smidigt kan åka tillsammans.",
-      "På kvällen väntar en grillkväll vid herrgården med kött från gården. Efter maten fortsätter kvällen i logen, där det först blir logdans som sedan övergår i full fest. I logen finns en öppen bar.",
+      "På kvällen blir det grillkväll vid herrgården. Vi står för kolhydrater och tillbehör – ta med eget att grilla och att dricka. Efter maten fortsätter kvällen i logen, där det först blir logdans som sedan övergår i full fest. I logen finns en öppen bar.",
       "Vill du övernatta? Kontakta oss eller någon i familjen om boende.",
       "Betala med Swish i samband med att du anmäler dig, senast den 31 maj. Anmäl dig gärna så tidigt som möjligt så att vi kan planera. Vi hoppas att ni är lika taggade som vi på en riktigt magisk midsommar!"
     ],
     "en": [
       "After last year’s success, we’re really looking forward to an even bigger and better midsummer this year! The celebration takes place at Rostorps gård with around 100–150 friends and relatives of the Johansson family.",
       "On Midsummer Eve, Friday 25 June, we pick flowers and dress the maypole. Tractors with trailers take us to and from the midsummer dance in Pelarne, so everyone can travel together.",
-      "In the evening there’s a barbecue at the manor with meat from the farm. After dinner the evening continues in the barn with a barn dance that turns into a full party. There’s an open bar in the barn.",
+      "In the evening there’s a barbecue at the manor. We provide the carbs and sides – bring your own food to grill and your own drinks. After dinner the evening continues in the barn with a barn dance that turns into a full party. There’s an open bar in the barn.",
       "Want to stay overnight? Contact us or someone in the family about accommodation.",
       "Please pay by Swish when you register, by 31 May at the latest. Please register as early as possible so we can plan. We hope you’re as excited as we are for a truly magical midsummer!"
     ]
@@ -123,8 +123,8 @@
             {
               "time": "18.30",
               "what": {
-                "sv": "Grillkväll med kött från gården",
-                "en": "Barbecue evening with meat from the farm"
+                "sv": "Grillkväll – ta med eget att grilla och dricka",
+                "en": "Barbecue evening – bring your own food to grill and drinks"
               },
               "where": {
                 "sv": "Herrgården",
@@ -236,8 +236,8 @@
             {
               "time": "18.30",
               "what": {
-                "sv": "Grillkväll med kött från gården",
-                "en": "Barbecue evening with meat from the farm"
+                "sv": "Grillkväll – ta med eget att grilla och dricka",
+                "en": "Barbecue evening – bring your own food to grill and drinks"
               },
               "where": {
                 "sv": "Herrgården",
@@ -279,8 +279,8 @@
             {
               "time": "18.30",
               "what": {
-                "sv": "Grillkväll med kött från gården",
-                "en": "Barbecue evening with meat from the farm"
+                "sv": "Grillkväll – ta med eget att grilla och dricka",
+                "en": "Barbecue evening – bring your own food to grill and drinks"
               },
               "where": {
                 "sv": "Herrgården",
@@ -356,6 +356,10 @@
       "when": {
         "sv": "Fredag 18.30 · Herrgården",
         "en": "Friday 18.30 · The manor"
+      },
+      "note": {
+        "sv": "Vi står för kolhydrater och tillbehör. Ta med eget att grilla och att dricka.",
+        "en": "We provide the carbs and sides. Bring your own food to grill and your own drinks."
       },
       "price": 50
     }

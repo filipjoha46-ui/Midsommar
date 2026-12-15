@@ -146,6 +146,7 @@ function buildForm() {
       (i) => `<div class="question item-q hidden">
         <div class="q">${escapeHtml(tr(i.question) || tr(i.label))} <span class="price">${i.price} kr</span></div>
         ${i.when ? `<div class="when">${escapeHtml(tr(i.when))}</div>` : ""}
+        ${i.note ? `<div class="when">${escapeHtml(tr(i.note))}</div>` : ""}
         ${yesNo("item-" + i.id)}
       </div>`
     )
