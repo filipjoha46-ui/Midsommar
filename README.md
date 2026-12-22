@@ -10,13 +10,13 @@ En sida där gästerna anmäler sig till midsommarfirandet, väljer vad de vill 
 
 **Gästerna**
 1. Skriver in koden (firandet är privat). Knappen uppe till höger byter mellan svenska och engelska.
-2. Har två flikar: **Anmälan** och **Info** (beskrivning, datum, plats med kartlänk, sista anmälningsdag och bilder från tidigare år). På Anmälan väljer hur många de anmäler och skriver ett namn per person.
+2. Har två flikar: **Anmälan** och **Info** (beskrivning, datum, plats med kartlänk, sista anmälningsdag och bilder från tidigare år). På Anmälan väljer de hur många de anmäler och skriver ett namn per person.
 3. Väljer vem de är kopplade till. Det styr resten:
    - **Elias, Filip, Gustav, Emma, Viktor:** bara midsommarpaketet, 350 kr per person (midsommarlunch, grillkväll, logdans, frukost).
    - **Alla andra:** svarar ja/nej på logdans (130 kr) och grillkväll (50 kr).
 4. Skriver e-post (obligatoriskt), telefon och allergier (valfritt).
 5. Ser vad de ska betala och en Swish-knapp. Programmet för just deras grupp kommer i bekräftelsemejlet, på det språk de valt.
-6. Längst ner finns bilder från tidigare år och kontaktadressen filip.joha46@gmail.com.
+6. Längst ner finns kontaktadressen filip.joha46@gmail.com.
 
 **Arrangörerna** (arrangörskoden, sidan `admin.html`)
 - Antal personer, paket, pengar totalt/betalt/obetalt
