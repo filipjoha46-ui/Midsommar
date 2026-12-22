@@ -89,12 +89,12 @@
         {
           "time": "21.00",
           "what": {
-            "sv": "Logdans som sedan övergår till fest",
-            "en": "Barn dance that later turns into a party"
+            "sv": "Logdans",
+            "en": "Barn dance"
           },
           "where": {
-            "sv": "I logen",
-            "en": "In the barn"
+            "sv": "Som sedan övergår till fest",
+            "en": "That later turns into a party"
           }
         }
       ]
