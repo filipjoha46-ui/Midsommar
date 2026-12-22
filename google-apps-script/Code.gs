@@ -442,7 +442,7 @@ function sendConfirmation(reg, cfg) {
 
   let html =
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2a1f;max-width:560px;margin:0 auto;line-height:1.5">' +
-    '<h1 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:28px;margin:0 0 4px">' + esc(event) + "</h1>" +
+    '<h1 style="font-family:Georgia,\'Times New Roman\',serif;color:' + green + ';font-size:28px;margin:0 0 4px">' + esc(event) + "</h1>" +
     '<p style="margin:0 0 20px;color:#5d6b5d">' + esc(cfg.venue) + "</p>" +
     "<p>" + m.hello + "</p>" +
     "<p>" + (several ? m.thanksMany : m.thanksOne) + "</p>" +
@@ -470,7 +470,7 @@ function sendConfirmation(reg, cfg) {
   }
 
   if (program) {
-    html += '<h2 style="font-family:\'Times New Roman\',Times,serif;color:' + green + ';font-size:22px;margin:0 0 4px">' + (several ? m.programMany : m.programOne) + "</h2>";
+    html += '<h2 style="font-family:Georgia,\'Times New Roman\',serif;color:' + green + ';font-size:22px;margin:0 0 4px">' + (several ? m.programMany : m.programOne) + "</h2>";
     if (cfg.programIntro) html += '<p style="margin:0 0 8px;color:#5d6b5d">' + esc(tr(cfg.programIntro, lang)) + "</p>";
     program.days.forEach((d) => {
       html += '<p style="margin:14px 0 4px;font-weight:bold">' + esc(tr(d.day, lang)) + '</p><table style="border-collapse:collapse">';

@@ -201,8 +201,8 @@ function renderNames() {
   const typed = [...box.querySelectorAll("input")].map((i) => i.value);
   box.innerHTML = Array.from({ length: n }, (_, i) => {
     const label = n === 1 ? t("reg.nameOne") : t("reg.nameMany", { i: i + 1 });
-    return `<label class="field" for="person-${i}">${escapeHtml(label)}</label>
-      <input id="person-${i}" type="text" autocomplete="${i === 0 ? "name" : "off"}" value="${escapeHtml(typed[i] || "")}">`;
+    return `<label class="field" for="person-${i}">${escapeHtml(label)}<span class="req" aria-hidden="true">*</span></label>
+      <input id="person-${i}" type="text" required autocomplete="${i === 0 ? "name" : "off"}" value="${escapeHtml(typed[i] || "")}">`;
   }).join("");
   update();
 }
@@ -249,13 +249,13 @@ $("reg-form").addEventListener("submit", async (e) => {
     people: [...$("names").querySelectorAll("input")].map((i) => i.value.trim()),
     connection: $("connection").value,
     email: $("email").value.trim(),
-    phone: $("phone").value,
     comment: $("comment").value,
     package: isEligible(),
     items: {},
     lang: LANG,
   };
   if (body.people.some((n) => !n)) return (err.textContent = t(body.people.length > 1 ? "err.nameMany" : "err.nameOne"));
+  if (body.people.some((n) => n.split(/\s+/).length < 2)) return (err.textContent = t("err.fullName"));
   if (!body.connection) return (err.textContent = t("err.connection"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return (err.textContent = t("err.email"));
   if (!body.package) {
