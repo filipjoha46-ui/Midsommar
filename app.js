@@ -1,13 +1,32 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+let tab = "reg"; // "reg" (sign-up) or "info"
 let lastReg = null; // the registration shown on the thank-you page, so it can be re-rendered in another language
 
+let step = "login"; // which step of the sign-up is showing: login, register or done
+
 function show(id) {
-  for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", s !== id);
-  $("about").classList.toggle("hidden", id === "login" || !config);
-  renderProgram(id === "login" ? "" : $("connection").value);
+  step = id;
+  const loggedIn = id !== "login";
+  const onReg = loggedIn && tab === "reg";
+  for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", !(s === id && (!loggedIn || onReg)));
+  $("tabs").classList.toggle("hidden", !loggedIn);
+  $("about").classList.toggle("hidden", !(loggedIn && tab === "info" && config));
+  $("gallery-wrap").classList.toggle("hidden", onReg);
+  document.querySelectorAll("#tabs [data-tab]").forEach((b) => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
+  });
 }
+
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tab]");
+  if (!b || b.dataset.tab === tab) return;
+  tab = b.dataset.tab;
+  show(step);
+});
 
 // ---------- about / facts ----------
 function renderAbout() {
@@ -24,29 +43,6 @@ function renderAbout() {
   ].filter(Boolean);
   $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   $("description").innerHTML = tr(config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-}
-
-// ---------- program (depends on who the guest is connected to) ----------
-function programFor(connection) {
-  return (config.programs || []).find((p) => p.connections === "*" || p.connections.includes(connection));
-}
-
-function renderProgram(connection) {
-  const program = connection && config ? programFor(connection) : null;
-  $("program").classList.toggle("hidden", !program);
-  if (!program) return;
-  $("program-intro").textContent = tr(config.programIntro);
-  $("program-days").innerHTML = program.days
-    .map(
-      (d) => `<h3 class="day">${escapeHtml(tr(d.day))}</h3>
-      <ol class="schedule">${d.events
-        .map(
-          (e) =>
-            `<li><span class="time">${escapeHtml(tr(e.time))}</span><span class="what">${escapeHtml(tr(e.what))}<span class="where">${escapeHtml(tr(e.where))}</span></span></li>`
-        )
-        .join("")}</ol>`
-    )
-    .join("");
 }
 
 // ---------- start / login ----------
@@ -193,7 +189,6 @@ function update() {
 
   $("package-q").classList.toggle("hidden", !eligible);
   $("package-who").textContent = t("reg.packageWho", { who: connectionLabel(connection) });
-  renderProgram(connection);
   // Package guests get the package only; everyone else chooses activities one by one.
   const showItems = connection && !eligible;
   document.querySelectorAll(".item-q").forEach((el) => el.classList.toggle("hidden", !showItems));
@@ -342,12 +337,11 @@ document.addEventListener("langchange", () => {
   const errors = [$("login-error"), $("reg-error")];
   errors.forEach((e) => (e.textContent = ""));
   if (!config.apiUrl) $("login-error").textContent = t("err.notOpen");
-  if (!$("register").classList.contains("hidden") || !$("done").classList.contains("hidden")) {
+  if (step !== "login") {
     buildForm();
     renderAbout();
-    renderProgram($("connection").value);
   }
-  if (lastReg && !$("done").classList.contains("hidden")) renderReceipt();
+  if (lastReg && step === "done") renderReceipt();
 });
 
 // ---------- gallery ----------

@@ -219,3 +219,11 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .contact img { display: block; margin: 0 auto 10px; border-radius: 50%; }
 .contact p { margin: 0; }
 .contact a { color: var(--green); font-weight: 600; }
+
+/* Flikar: Anmälan / Info */
+.tabs { display: flex; gap: 6px; padding: 6px; margin-bottom: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(31, 42, 31, 0.08); }
+.tabs.hidden { display: none; }
+.tabs button { flex: 1; margin: 0; padding: 12px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--green); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.tabs button:hover { background: rgba(30, 122, 50, 0.08); }
+.tabs button.active { background: var(--green); color: #fff; }
+main .gallery-wrap { padding: 8px 0 0; }

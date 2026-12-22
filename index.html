@@ -19,6 +19,12 @@
   </header>
 
   <main>
+    <!-- Flikar (visas efter koden) -->
+    <nav class="tabs hidden" id="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-reg" data-tab="reg" data-i18n="tabs.reg">Anmälan</button>
+      <button type="button" role="tab" id="tab-info" data-tab="info" data-i18n="tabs.info">Info</button>
+    </nav>
+
     <!-- Steg 1: kod -->
     <section id="login" class="card hidden">
       <h2 data-i18n="login.title">Det här är ett privat firande</h2>
@@ -101,28 +107,23 @@
       </div>
     </section>
 
-    <!-- Programmet (beror på vem gästen är kopplad till) -->
-    <section id="program" class="card hidden">
-      <h2 data-i18n="program.title">Ditt program</h2>
-      <p class="hint" id="program-intro"></p>
-      <div id="program-days"></div>
+    <!-- Bilder från tidigare år -->
+    <section class="gallery-wrap" id="gallery-wrap" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" data-i18n="gallery.title">Från tidigare år</h2>
+      <div class="gallery" id="gallery">
+        <figure><button type="button" data-full="images/stangen.jpg"><img src="images/stangen.jpg" loading="lazy" width="1200" height="800" data-i18n-alt="gallery.stangen" alt="Midsommarstången bärs fram"></button><figcaption data-i18n="gallery.stangen">Midsommarstången bärs fram</figcaption></figure>
+        <figure><button type="button" data-full="images/dans.jpg"><img src="images/dans.jpg" loading="lazy" width="1200" height="955" data-i18n-alt="gallery.dans" alt="Dans kring stången"></button><figcaption data-i18n="gallery.dans">Dans kring stången</figcaption></figure>
+        <figure><button type="button" data-full="images/langbord.jpg"><img src="images/langbord.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.langbord" alt="Långbordet under träden"></button><figcaption data-i18n="gallery.langbord">Långbordet under träden</figcaption></figure>
+        <figure><button type="button" data-full="images/picknick.jpg"><img src="images/picknick.jpg" loading="lazy" width="1200" height="811" data-i18n-alt="gallery.picknick" alt="Picknick i skogsbrynet"></button><figcaption data-i18n="gallery.picknick">Picknick i skogsbrynet</figcaption></figure>
+        <figure><button type="button" data-full="images/traktor.jpg"><img src="images/traktor.jpg" loading="lazy" width="1200" height="752" data-i18n-alt="gallery.traktor" alt="Traktorfärd till dansen"></button><figcaption data-i18n="gallery.traktor">Traktorfärd till dansen</figcaption></figure>
+        <figure><button type="button" data-full="images/grill.jpg"><img src="images/grill.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.grill" alt="Grillkväll vid gården"></button><figcaption data-i18n="gallery.grill">Grillkväll vid gården</figcaption></figure>
+        <figure><button type="button" data-full="images/ladan.jpg"><img src="images/ladan.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.ladan" alt="Kvällen vid ladan"></button><figcaption data-i18n="gallery.ladan">Kvällen vid ladan</figcaption></figure>
+        <figure><button type="button" data-full="images/logdans.jpg"><img src="images/logdans.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.logdans" alt="Logdans i ladan"></button><figcaption data-i18n="gallery.logdans">Logdans i ladan</figcaption></figure>
+      </div>
     </section>
   </main>
 
-  <!-- Bilder från tidigare år -->
-  <section class="gallery-wrap" aria-labelledby="gallery-title">
-    <h2 id="gallery-title" data-i18n="gallery.title">Från tidigare år</h2>
-    <div class="gallery" id="gallery">
-      <figure><button type="button" data-full="images/stangen.jpg"><img src="images/stangen.jpg" loading="lazy" width="1200" height="800" data-i18n-alt="gallery.stangen" alt="Midsommarstången bärs fram"></button><figcaption data-i18n="gallery.stangen">Midsommarstången bärs fram</figcaption></figure>
-      <figure><button type="button" data-full="images/dans.jpg"><img src="images/dans.jpg" loading="lazy" width="1200" height="955" data-i18n-alt="gallery.dans" alt="Dans kring stången"></button><figcaption data-i18n="gallery.dans">Dans kring stången</figcaption></figure>
-      <figure><button type="button" data-full="images/langbord.jpg"><img src="images/langbord.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.langbord" alt="Långbordet under träden"></button><figcaption data-i18n="gallery.langbord">Långbordet under träden</figcaption></figure>
-      <figure><button type="button" data-full="images/picknick.jpg"><img src="images/picknick.jpg" loading="lazy" width="1200" height="811" data-i18n-alt="gallery.picknick" alt="Picknick i skogsbrynet"></button><figcaption data-i18n="gallery.picknick">Picknick i skogsbrynet</figcaption></figure>
-      <figure><button type="button" data-full="images/traktor.jpg"><img src="images/traktor.jpg" loading="lazy" width="1200" height="752" data-i18n-alt="gallery.traktor" alt="Traktorfärd till dansen"></button><figcaption data-i18n="gallery.traktor">Traktorfärd till dansen</figcaption></figure>
-      <figure><button type="button" data-full="images/grill.jpg"><img src="images/grill.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.grill" alt="Grillkväll vid gården"></button><figcaption data-i18n="gallery.grill">Grillkväll vid gården</figcaption></figure>
-      <figure><button type="button" data-full="images/ladan.jpg"><img src="images/ladan.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.ladan" alt="Kvällen vid ladan"></button><figcaption data-i18n="gallery.ladan">Kvällen vid ladan</figcaption></figure>
-      <figure><button type="button" data-full="images/logdans.jpg"><img src="images/logdans.jpg" loading="lazy" width="900" height="1200" data-i18n-alt="gallery.logdans" alt="Logdans i ladan"></button><figcaption data-i18n="gallery.logdans">Logdans i ladan</figcaption></figure>
-    </div>
-  </section>
+
 
   <footer class="contact">
     <img src="images/logo-badge.png" alt="" width="56" height="56">
