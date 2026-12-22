@@ -38,6 +38,167 @@
       "Please pay by Swish when you register. Please register as early as possible so we can plan. We hope you’re looking forward to a magical midsummer!"
     ]
   },
+  "booklet": {
+    "left": {
+      "kicker": {
+        "sv": "Midsommarafton",
+        "en": "Midsummer Eve"
+      },
+      "title": {
+        "sv": "Program",
+        "en": "Programme"
+      },
+      "date": {
+        "sv": "Fredag 25 juni 2027",
+        "en": "Friday 25 June 2027"
+      },
+      "events": [
+        {
+          "time": {
+            "sv": "Dagen",
+            "en": "Daytime"
+          },
+          "what": {
+            "sv": "Blommor & midsommarstången",
+            "en": "Flowers & the maypole"
+          },
+          "where": {
+            "sv": "Vi plockar blommor och klär stången",
+            "en": "We pick flowers and dress the maypole"
+          }
+        },
+        {
+          "time": "13.30",
+          "what": {
+            "sv": "Traktorfärd till dansen",
+            "en": "Tractor ride to the dance"
+          },
+          "where": {
+            "sv": "Midsommardans i Pelarne",
+            "en": "Midsummer dance in Pelarne"
+          }
+        },
+        {
+          "time": "18.30",
+          "what": {
+            "sv": "Grillkväll",
+            "en": "Barbecue evening"
+          },
+          "where": {
+            "sv": "Vid herrgården",
+            "en": "At the manor"
+          }
+        },
+        {
+          "time": "21.00",
+          "what": {
+            "sv": "Logdans & fest",
+            "en": "Barn dance & party"
+          },
+          "where": {
+            "sv": "I logen",
+            "en": "In the barn"
+          }
+        }
+      ],
+      "footer": {
+        "sv": "Rostorps gård · Lönneberga",
+        "en": "Rostorps gård · Lönneberga"
+      }
+    },
+    "right": {
+      "kicker": {
+        "sv": "Grillkvällen",
+        "en": "The barbecue"
+      },
+      "title": {
+        "sv": "Meny",
+        "en": "Menu"
+      },
+      "sections": [
+        {
+          "heading": {
+            "sv": "Vi står för",
+            "en": "We provide"
+          },
+          "items": [
+            {
+              "sv": "Potatis",
+              "en": "Potatoes"
+            },
+            {
+              "sv": "Potatisgratäng",
+              "en": "Potato gratin"
+            },
+            {
+              "sv": "Rostade grönsaker",
+              "en": "Roasted vegetables"
+            },
+            {
+              "sv": "Bearnaisesås",
+              "en": "Béarnaise sauce"
+            },
+            {
+              "sv": "Fårösås",
+              "en": "Fårö sauce"
+            },
+            {
+              "sv": "Sallad med dressing",
+              "en": "Salad with dressing"
+            },
+            {
+              "sv": "Melon",
+              "en": "Melon"
+            },
+            {
+              "sv": "Focacciabröd",
+              "en": "Focaccia"
+            }
+          ],
+          "note": {
+            "sv": "Fårösås: crème fraiche, citron, dill och senap",
+            "en": "Fårö sauce: crème fraîche, lemon, dill and mustard"
+          }
+        },
+        {
+          "heading": {
+            "sv": "Ta med själv",
+            "en": "Bring your own"
+          },
+          "items": [
+            {
+              "sv": "Något att grilla",
+              "en": "Something to grill"
+            },
+            {
+              "sv": "Något att dricka",
+              "en": "Something to drink"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "sv": "Baren i logen",
+            "en": "The bar in the barn"
+          },
+          "items": [
+            {
+              "sv": "Öl & bubbel",
+              "en": "Beer & bubbly"
+            },
+            {
+              "sv": "Läsk & alkoholfritt",
+              "en": "Soft drinks & alcohol-free"
+            },
+            {
+              "sv": "Vatten – drick mycket när det är varmt!",
+              "en": "Water – drink plenty when it’s hot!"
+            }
+          ]
+        }
+      ]
+    }
+  },
   "programIntro": {
     "sv": "Tidsschemat är en uppskattning och alla sällskap är välkomna att delta på alla aktiviteter.",
     "en": "The schedule is approximate, and all groups are welcome to join every activity."

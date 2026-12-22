@@ -227,3 +227,56 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .tabs button:hover { background: rgba(30, 122, 50, 0.08); }
 .tabs button.active { background: var(--green); color: #fff; }
 main .gallery-wrap { padding: 8px 0 0; }
+
+/* Inbjudan som uppslagen bok */
+.booklet { margin: 0 0 20px; perspective: 1600px; }
+.book {
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; border-radius: 6px;
+  box-shadow: 0 2px 0 #e4dcc6, 0 4px 0 #ece5d1, 0 6px 0 #e4dcc6, 0 22px 40px rgba(31, 42, 31, 0.22);
+}
+.page {
+  position: relative; padding: 30px 24px 28px; display: flex; flex-direction: column;
+  font-family: "Times New Roman", Times, Georgia, serif; color: #2b3a2b;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgba(214, 200, 160, 0.25), transparent 55%),
+    #fbf7ea;
+  text-align: center;
+}
+.page-left { border-radius: 6px 0 0 6px; background-color: #fbf7ea; }
+.page-left::after, .page-right::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 34px; pointer-events: none;
+}
+.page-left::after { right: 0; background: linear-gradient(to right, transparent, rgba(80, 64, 30, 0.16)); }
+.page-right { border-radius: 0 6px 6px 0; }
+.page-right::before { left: 0; background: linear-gradient(to left, transparent, rgba(80, 64, 30, 0.2)); }
+.page::before, .page::after { z-index: 0; }
+.page > * { position: relative; z-index: 1; }
+.page-logo { display: block; margin: 0 auto 6px; border-radius: 50%; }
+.kicker { margin: 0; font-style: italic; color: var(--muted); font-size: 1.05rem; }
+.page-title { margin: 0; font-size: clamp(1.9rem, 6vw, 2.4rem); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.page-date { margin: 2px 0 0; font-size: 1rem; }
+.sprig { display: block; width: 120px; height: 20px; margin: 10px auto 14px; color: var(--green); }
+.book-events { list-style: none; margin: 0; padding: 0; text-align: left; }
+.book-events li { display: grid; grid-template-columns: 4.2em 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px dotted #cbbf9c; }
+.book-events li:last-child { border-bottom: 0; }
+.bt { font-weight: 700; color: var(--green); }
+.bw strong { display: block; font-size: 1.08rem; }
+.bw em { display: block; font-size: 0.92rem; color: var(--muted); }
+.page-foot { margin: auto 0 0; padding-top: 14px; font-style: italic; font-size: 0.9rem; color: var(--muted); }
+.menu-sec { margin: 0 0 14px; }
+.menu-sec h4 { margin: 0 0 4px; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.menu-sec ul { list-style: none; margin: 0; padding: 0; font-size: 1.08rem; line-height: 1.55; }
+.menu-note { margin: 4px 0 0; font-size: 0.88rem; font-style: italic; color: var(--muted); }
+
+/* Smal skärm: sidorna under varandra, ryggen blir vågrät */
+@media (max-width: 560px) {
+  .book { grid-template-columns: 1fr; }
+  .page { padding: 26px 20px 24px; }
+  .page-left { border-radius: 6px 6px 0 0; }
+  .page-right { border-radius: 0 0 6px 6px; }
+  .page-left::after, .page-right::before { top: auto; bottom: auto; left: 0; right: 0; width: auto; height: 26px; }
+  .page-left::after { bottom: 0; top: auto; background: linear-gradient(to bottom, transparent, rgba(80, 64, 30, 0.14)); }
+  .page-right::before { top: 0; background: linear-gradient(to top, transparent, rgba(80, 64, 30, 0.18)); }
+}

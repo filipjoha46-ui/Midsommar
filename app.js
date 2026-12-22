@@ -13,6 +13,7 @@ function show(id) {
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", !(s === id && (!loggedIn || onReg)));
   $("tabs").classList.toggle("hidden", !loggedIn);
   $("about").classList.toggle("hidden", !(loggedIn && tab === "info" && config));
+  $("booklet").classList.toggle("hidden", !(loggedIn && tab === "info" && config && config.booklet));
   $("gallery-wrap").classList.toggle("hidden", onReg);
   document.querySelectorAll("#tabs [data-tab]").forEach((b) => {
     const on = b.dataset.tab === tab;
@@ -43,6 +44,44 @@ function renderAbout() {
   ].filter(Boolean);
   $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   $("description").innerHTML = tr(config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  renderBooklet();
+}
+
+// ---------- invitation booklet (Info tab) ----------
+const sprig = `<svg class="sprig" viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10h112" stroke="currentColor" stroke-width="1"/><g fill="currentColor"><ellipse cx="38" cy="6" rx="6" ry="2.4" transform="rotate(-25 38 6)"/><ellipse cx="38" cy="14" rx="6" ry="2.4" transform="rotate(25 38 14)"/><ellipse cx="82" cy="6" rx="6" ry="2.4" transform="rotate(25 82 6)"/><ellipse cx="82" cy="14" rx="6" ry="2.4" transform="rotate(-25 82 14)"/></g><circle cx="60" cy="10" r="4.5" fill="#f2c94c" stroke="currentColor" stroke-width="1"/></svg>`;
+
+function renderBooklet() {
+  const b = config.booklet;
+  if (!b) return;
+  const L = b.left, R = b.right;
+  const left = `<div class="page page-left">
+      <img class="page-logo" src="images/logo-badge.png" alt="" width="64" height="64">
+      <p class="kicker">${escapeHtml(tr(L.kicker))}</p>
+      <h3 class="page-title">${escapeHtml(tr(L.title))}</h3>
+      <p class="page-date">${escapeHtml(tr(L.date))}</p>
+      ${sprig}
+      <ol class="book-events">${L.events
+        .map(
+          (e) => `<li><span class="bt">${escapeHtml(tr(e.time))}</span><span class="bw"><strong>${escapeHtml(tr(e.what))}</strong>${
+            e.where ? `<em>${escapeHtml(tr(e.where))}</em>` : ""
+          }</span></li>`
+        )
+        .join("")}</ol>
+      ${L.footer ? `<p class="page-foot">${escapeHtml(tr(L.footer))}</p>` : ""}
+    </div>`;
+  const right = `<div class="page page-right">
+      <p class="kicker">${escapeHtml(tr(R.kicker))}</p>
+      <h3 class="page-title">${escapeHtml(tr(R.title))}</h3>
+      ${sprig}
+      ${R.sections
+        .map(
+          (s) => `<div class="menu-sec"><h4>${escapeHtml(tr(s.heading))}</h4><ul>${s.items
+            .map((i) => `<li>${escapeHtml(tr(i))}</li>`)
+            .join("")}</ul>${s.note ? `<p class="menu-note">${escapeHtml(tr(s.note))}</p>` : ""}</div>`
+        )
+        .join("")}
+    </div>`;
+  $("booklet").innerHTML = `<div class="book">${left}${right}</div>`;
 }
 
 // ---------- start / login ----------
