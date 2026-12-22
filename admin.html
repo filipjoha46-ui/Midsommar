@@ -30,6 +30,18 @@
     <div id="dash" class="hidden">
       <div class="stats" id="stats"></div>
 
+      <section class="card">
+        <h2>Budget per aktivitet</h2>
+        <p class="hint">Hur mycket pengar varje aktivitet ger, utifrån anmälningarna.</p>
+        <div class="table-wrap">
+          <table class="budget">
+            <thead><tr><th>Aktivitet</th><th class="num">Personer</th><th class="num">Pris/person</th><th class="num">Summa</th><th class="num">Betalt</th><th class="num">Ej betalt</th></tr></thead>
+            <tbody id="budget"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="budget-note"></p>
+      </section>
+
       <div class="two-col">
         <section class="card"><h2>Per aktivitet</h2><div id="per-activity"></div></section>
         <section class="card"><h2>Per koppling</h2><div id="per-connection"></div></section>

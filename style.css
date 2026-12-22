@@ -280,3 +280,6 @@ main .gallery-wrap { padding: 8px 0 0; }
   .page-left::after { bottom: 0; top: auto; background: linear-gradient(to bottom, transparent, rgba(80, 64, 30, 0.14)); }
   .page-right::before { top: 0; background: linear-gradient(to top, transparent, rgba(80, 64, 30, 0.18)); }
 }
+
+/* Budget i arrangörsvyn */
+.budget tr.sum td { border-top: 2px solid var(--ink); font-weight: 700; }

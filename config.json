@@ -54,10 +54,7 @@
       },
       "events": [
         {
-          "time": {
-            "sv": "Dagen",
-            "en": "Daytime"
-          },
+          "time": "10.00",
           "what": {
             "sv": "Blommor & midsommarstången",
             "en": "Flowers & the maypole"

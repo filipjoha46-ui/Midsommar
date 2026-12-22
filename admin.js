@@ -55,12 +55,46 @@ function render() {
     .map(([n, l]) => `<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`)
     .join("");
 
+  renderBudget();
+
   $("per-activity").innerHTML = bars(Object.entries(s.perActivity).map(([id, n]) => [s.activityLabels[id], n]));
   $("per-connection").innerHTML = bars(Object.entries(s.perConnection));
 
   fillSelect($("filter-connection"), Object.keys(s.perConnection).map((c) => [c, c]));
   fillSelect($("filter-activity"), Object.entries(s.activityLabels));
   renderRows();
+}
+
+// Money per activity: the package is its own line (it is one price for several activities)
+function renderBudget() {
+  const sv = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v.sv : v) || "";
+  const pkg = config.package;
+  const lines = [{ id: pkg.id, label: sv(pkg.label), price: pkg.price, isPackage: true }].concat(
+    config.items.map((i) => ({ id: i.id, label: sv(i.label), price: i.price }))
+  );
+  lines.forEach((l) => Object.assign(l, { people: 0, paid: 0 }));
+  for (const r of data.registrations) {
+    const n = r.count || 1;
+    for (const l of lines) {
+      const takes = l.isPackage ? r.package : !r.package && r.activities.includes(l.id);
+      if (!takes) continue;
+      l.people += n;
+      if (r.paid) l.paid += n;
+    }
+  }
+  const kr = (x) => `${x.toLocaleString("sv-SE")} kr`;
+  let sum = 0, paid = 0, people = 0;
+  $("budget").innerHTML =
+    lines
+      .map((l) => {
+        const total = l.people * l.price, got = l.paid * l.price;
+        sum += total; paid += got; people += l.people;
+        return `<tr><td>${esc(l.label)}</td><td class="num">${l.people}</td><td class="num">${kr(l.price)}</td><td class="num"><strong>${kr(total)}</strong></td><td class="num">${kr(got)}</td><td class="num">${kr(total - got)}</td></tr>`;
+      })
+      .join("") +
+    `<tr class="sum"><td>Totalt</td><td class="num"></td><td class="num"></td><td class="num"><strong>${kr(sum)}</strong></td><td class="num">${kr(paid)}</td><td class="num">${kr(sum - paid)}</td></tr>`;
+  const inc = pkg.includes.map((i) => sv(i.label).toLowerCase()).join(", ");
+  $("budget-note").textContent = `${sv(pkg.label)} (${kr(pkg.price)}) täcker ${inc}. Logdans och grillkväll räknas här bara för dem som köpt dem separat.`;
 }
 
 function fillSelect(sel, options) {
