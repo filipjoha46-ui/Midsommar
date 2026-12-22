@@ -531,5 +531,6 @@ function setup() {
   secret();
   getConfig();
   console.log("Klart! Fliken '" + SHEET_NAME + "' finns och inställningarna gick att läsa.");
+  console.log("Anmälningarna sparas i: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   console.log("Mejl kvar att skicka i dag: " + MailApp.getRemainingDailyQuota());
 }
