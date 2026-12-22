@@ -442,6 +442,17 @@
           },
           "events": [
             {
+              "time": "10.00",
+              "what": {
+                "sv": "Blommor & midsommarstången",
+                "en": "Flowers & the maypole"
+              },
+              "where": {
+                "sv": "Vi plockar blommor och gör kransar",
+                "en": "We pick flowers and make wreaths"
+              }
+            },
+            {
               "time": "13.30",
               "what": {
                 "sv": "Traktorer kör till midsommardansen i Pelarne",
