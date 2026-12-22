@@ -12,7 +12,6 @@ function show(id) {
   const onReg = loggedIn && tab === "reg";
   for (const s of ["login", "register", "done"]) $(s).classList.toggle("hidden", !(s === id && (!loggedIn || onReg)));
   $("tabs").classList.toggle("hidden", !loggedIn);
-  $("about").classList.toggle("hidden", !(loggedIn && tab === "info" && config));
   $("booklet").classList.toggle("hidden", !(loggedIn && tab === "info" && config && config.booklet));
   $("gallery-wrap").classList.toggle("hidden", onReg);
   document.querySelectorAll("#tabs [data-tab]").forEach((b) => {
@@ -29,59 +28,54 @@ $("tabs").addEventListener("click", (e) => {
   show(step);
 });
 
-// ---------- about / facts ----------
+// ---------- invitation (Info tab): one long page ----------
+const sprig = `<svg class="sprig" viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10h112" stroke="currentColor" stroke-width="1"/><g fill="currentColor"><ellipse cx="38" cy="6" rx="6" ry="2.4" transform="rotate(-25 38 6)"/><ellipse cx="38" cy="14" rx="6" ry="2.4" transform="rotate(25 38 14)"/><ellipse cx="82" cy="6" rx="6" ry="2.4" transform="rotate(25 82 6)"/><ellipse cx="82" cy="14" rx="6" ry="2.4" transform="rotate(-25 82 14)"/></g><circle cx="60" cy="10" r="4.5" fill="#f2c94c" stroke="currentColor" stroke-width="1"/></svg>`;
+
 function renderAbout() {
+  const b = config.booklet;
+  if (!b) return;
   const d = config.details || {};
   const facts = [
-    d.hosts && [t("facts.hosts"), escapeHtml(d.hosts)],
     d.when && [t("facts.when"), escapeHtml(tr(d.when))],
     d.place && [
       t("facts.where"),
-      escapeHtml(tr(d.place)) + (d.mapUrl ? ` <a href="${escapeHtml(d.mapUrl)}" target="_blank" rel="noopener">${t("facts.map")}</a>` : ""),
+      escapeHtml(tr(d.place)) + (d.mapUrl ? `<br><a href="${escapeHtml(d.mapUrl)}" target="_blank" rel="noopener">${t("facts.map")}</a>` : ""),
     ],
     d.payBy && [t("facts.payBy"), escapeHtml(tr(d.payBy))],
-    d.private && [t("facts.private"), escapeHtml(tr(d.private))],
   ].filter(Boolean);
-  $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-  $("description").innerHTML = tr(config.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-  renderBooklet();
-}
+  const P = b.program, M = b.menu;
+  const head = (kicker, title, sub) =>
+    `<p class="kicker">${escapeHtml(tr(kicker))}</p><h3 class="page-title">${escapeHtml(tr(title))}</h3>${sub ? `<p class="page-date">${escapeHtml(tr(sub))}</p>` : ""}`;
 
-// ---------- invitation booklet (Info tab) ----------
-const sprig = `<svg class="sprig" viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10h112" stroke="currentColor" stroke-width="1"/><g fill="currentColor"><ellipse cx="38" cy="6" rx="6" ry="2.4" transform="rotate(-25 38 6)"/><ellipse cx="38" cy="14" rx="6" ry="2.4" transform="rotate(25 38 14)"/><ellipse cx="82" cy="6" rx="6" ry="2.4" transform="rotate(25 82 6)"/><ellipse cx="82" cy="14" rx="6" ry="2.4" transform="rotate(-25 82 14)"/></g><circle cx="60" cy="10" r="4.5" fill="#f2c94c" stroke="currentColor" stroke-width="1"/></svg>`;
-
-function renderBooklet() {
-  const b = config.booklet;
-  if (!b) return;
-  const L = b.left, R = b.right;
-  const left = `<div class="page page-left">
-      <img class="page-logo" src="images/logo-badge.png" alt="" width="64" height="64">
-      <p class="kicker">${escapeHtml(tr(L.kicker))}</p>
-      <h3 class="page-title">${escapeHtml(tr(L.title))}</h3>
-      <p class="page-date">${escapeHtml(tr(L.date))}</p>
-      ${sprig}
-      <ol class="book-events">${L.events
-        .map(
-          (e) => `<li><span class="bt">${escapeHtml(tr(e.time))}</span><span class="bw"><strong>${escapeHtml(tr(e.what))}</strong>${
-            e.where ? `<em>${escapeHtml(tr(e.where))}</em>` : ""
-          }</span></li>`
-        )
-        .join("")}</ol>
-      ${L.footer ? `<p class="page-foot">${escapeHtml(tr(L.footer))}</p>` : ""}
-    </div>`;
-  const right = `<div class="page page-right">
-      <p class="kicker">${escapeHtml(tr(R.kicker))}</p>
-      <h3 class="page-title">${escapeHtml(tr(R.title))}</h3>
-      ${sprig}
-      ${R.sections
-        .map(
-          (s) => `<div class="menu-sec"><h4>${escapeHtml(tr(s.heading))}</h4><ul>${s.items
-            .map((i) => `<li>${escapeHtml(tr(i))}</li>`)
-            .join("")}</ul>${s.note ? `<p class="menu-note">${escapeHtml(tr(s.note))}</p>` : ""}</div>`
-        )
-        .join("")}
-    </div>`;
-  $("booklet").innerHTML = `<div class="book">${left}${right}</div>`;
+  $("booklet").innerHTML = `<article class="page">
+    <img class="page-logo" src="images/logo-badge.png" alt="" width="84" height="84">
+    ${head(b.kicker, b.title)}
+    ${tr(b.intro || []).map((p) => `<p class="page-intro">${escapeHtml(p)}</p>`).join("")}
+    <dl class="page-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    ${sprig}
+    ${head(P.kicker, P.title, P.date)}
+    <ol class="book-events">${P.events
+      .map(
+        (e) => `<li><span class="bt">${escapeHtml(tr(e.time))}</span><span class="bw"><strong>${escapeHtml(tr(e.what))}</strong>${
+          e.where ? `<em>${escapeHtml(tr(e.where))}</em>` : ""
+        }</span></li>`
+      )
+      .join("")}</ol>
+    ${sprig}
+    ${head(M.kicker, M.title)}
+    ${M.sections
+      .map(
+        (s) => `<div class="menu-sec"><h4>${escapeHtml(tr(s.heading))}</h4><ul>${s.items
+          .map((i) => `<li>${escapeHtml(tr(i))}</li>`)
+          .join("")}</ul>${s.note ? `<p class="menu-note">${escapeHtml(tr(s.note))}</p>` : ""}</div>`
+      )
+      .join("")}
+    ${sprig}
+    ${(b.notes || [])
+      .map((n) => `<div class="menu-sec"><h4>${escapeHtml(tr(n.heading))}</h4><p class="note-text">${escapeHtml(tr(n.text))}</p></div>`)
+      .join("")}
+    ${b.closing ? `<p class="page-closing">${escapeHtml(tr(b.closing))}</p>` : ""}
+  </article>`;
 }
 
 // ---------- start / login ----------

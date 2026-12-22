@@ -22,24 +22,24 @@
       "en": "31 May"
     }
   },
-  "description": {
-    "sv": [
-      "Varmt välkommen till 2027 års midsommar! Firandet hålls på Rostorps gård tillsammans med cirka 100–150 vänner och släkt till familjen Johansson.",
-      "På midsommarafton, fredag den 25 juni, plockar vi blommor och klär midsommarstången. Traktorer med släp kör oss till och från midsommardansen i Pelarne, så att alla smidigt kan åka tillsammans.",
-      "På kvällen blir det grillkväll vid herrgården. Vi står för tillbehören: potatis, potatisgratäng, rostade grönsaker, bearnaisesås, fårösås (crème fraiche, citron, dill och senap), sallad med dressing, melon och focacciabröd. Ta med eget att grilla och att dricka. Efter maten fortsätter kvällen i logen, där det först blir logdans som sedan övergår i full fest. I baren i logen finns öl, alkoholfritt, läsk, bubbel med mera – och gott om vatten. Glöm inte att dricka vatten när det är varmt!",
-      "Vill du övernatta? Kontakta oss eller någon i familjen om boende.",
-      "Betala med Swish i samband med att du anmäler dig. Anmäl dig gärna så tidigt som möjligt så att vi kan planera. Vi hoppas att ni ser fram emot en magisk midsommar!"
-    ],
-    "en": [
-      "A warm welcome to Midsummer 2027! The celebration takes place at Rostorps gård with around 100–150 friends and relatives of the Johansson family.",
-      "On Midsummer Eve, Friday 25 June, we pick flowers and dress the maypole. Tractors with trailers take us to and from the midsummer dance in Pelarne, so everyone can travel together.",
-      "In the evening there’s a barbecue at the manor. We provide the sides: potatoes, potato gratin, roasted vegetables, béarnaise sauce, Fårö sauce (crème fraîche, lemon, dill and mustard), salad with dressing, melon and focaccia. Bring your own food to grill and your own drinks. After dinner the evening continues in the barn with a barn dance that turns into a full party. The bar in the barn has beer, alcohol-free drinks, soft drinks, bubbly and more – and plenty of water. Don’t forget to drink water when it’s hot!",
-      "Want to stay overnight? Contact us or someone in the family about accommodation.",
-      "Please pay by Swish when you register. Please register as early as possible so we can plan. We hope you’re looking forward to a magical midsummer!"
-    ]
-  },
   "booklet": {
-    "left": {
+    "kicker": {
+      "sv": "Varmt välkommen till",
+      "en": "A warm welcome to"
+    },
+    "title": {
+      "sv": "Midsommar 2027",
+      "en": "Midsummer 2027"
+    },
+    "intro": {
+      "sv": [
+        "Firandet hålls på Rostorps gård tillsammans med cirka 100–150 vänner och släkt till familjen Johansson."
+      ],
+      "en": [
+        "The celebration takes place at Rostorps gård with around 100–150 friends and relatives of the Johansson family."
+      ]
+    },
+    "program": {
       "kicker": {
         "sv": "Midsommarafton",
         "en": "Midsummer Eve"
@@ -71,8 +71,8 @@
             "en": "Tractor ride to the dance"
           },
           "where": {
-            "sv": "Midsommardans i Pelarne",
-            "en": "Midsummer dance in Pelarne"
+            "sv": "Traktorer med släp kör oss till och från midsommardansen i Pelarne",
+            "en": "Tractors with trailers take us to and from the midsummer dance in Pelarne"
           }
         },
         {
@@ -93,17 +93,13 @@
             "en": "Barn dance & party"
           },
           "where": {
-            "sv": "I logen",
-            "en": "In the barn"
+            "sv": "I logen – dansen övergår i full fest",
+            "en": "In the barn – the dance turns into a full party"
           }
         }
-      ],
-      "footer": {
-        "sv": "Rostorps gård · Lönneberga",
-        "en": "Rostorps gård · Lönneberga"
-      }
+      ]
     },
-    "right": {
+    "menu": {
       "kicker": {
         "sv": "Grillkvällen",
         "en": "The barbecue"
@@ -194,6 +190,32 @@
           ]
         }
       ]
+    },
+    "notes": [
+      {
+        "heading": {
+          "sv": "Boende",
+          "en": "Accommodation"
+        },
+        "text": {
+          "sv": "Vill du övernatta? Kontakta oss eller någon i familjen om boende.",
+          "en": "Want to stay overnight? Contact us or someone in the family about accommodation."
+        }
+      },
+      {
+        "heading": {
+          "sv": "Betalning",
+          "en": "Payment"
+        },
+        "text": {
+          "sv": "Betala med Swish i samband med att du anmäler dig. Anmäl dig gärna så tidigt som möjligt så att vi kan planera.",
+          "en": "Please pay by Swish when you register. Please register as early as possible so we can plan."
+        }
+      }
+    ],
+    "closing": {
+      "sv": "Vi hoppas att ni ser fram emot en magisk midsommar!",
+      "en": "We hope you’re looking forward to a magical midsummer!"
     }
   },
   "programIntro": {
