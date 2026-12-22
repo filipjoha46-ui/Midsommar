@@ -1,6 +1,6 @@
 {
   "_info": "Inställningar för firandet. Läses både av sidan och av Google-skriptet. Text som visas för gästerna skrivs som {\"sv\": \"...\", \"en\": \"...\"}. apiUrl är länken från Google Apps Script (Driftsätt > Webbapp).",
-  "apiUrl": "",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbzT7XrqmjSlYhzFh93dpQAUFpD7KPf5UmjRDPkg-ZD0_qmjzg_xk_00JQ1WdOpqKBun/exec",
   "eventName": {
     "sv": "Midsommar på Rostorp",
     "en": "Midsummer at Rostorp"
