@@ -89,12 +89,12 @@
         {
           "time": "21.00",
           "what": {
-            "sv": "Logdans & fest",
-            "en": "Barn dance & party"
+            "sv": "Logdans som sedan övergår till fest",
+            "en": "Barn dance that later turns into a party"
           },
           "where": {
-            "sv": "I logen – dansen övergår i full fest",
-            "en": "In the barn – the dance turns into a full party"
+            "sv": "I logen",
+            "en": "In the barn"
           }
         }
       ]
@@ -314,8 +314,8 @@
             {
               "time": "21.00",
               "what": {
-                "sv": "Logdans som övergår i fest – bar med öl, läsk, bubbel, vatten m.m.",
-                "en": "Barn dance that turns into a party – bar with beer, soft drinks, bubbly, water etc."
+                "sv": "Logdans som sedan övergår till fest – bar med öl, läsk, bubbel, vatten m.m.",
+                "en": "Barn dance that later turns into a party – bar with beer, soft drinks, bubbly, water etc."
               },
               "where": "Hjortkullen"
             }
@@ -427,8 +427,8 @@
             {
               "time": "21.00",
               "what": {
-                "sv": "Logdans som övergår i fest – bar med öl, läsk, bubbel, vatten m.m.",
-                "en": "Barn dance that turns into a party – bar with beer, soft drinks, bubbly, water etc."
+                "sv": "Logdans som sedan övergår till fest – bar med öl, läsk, bubbel, vatten m.m.",
+                "en": "Barn dance that later turns into a party – bar with beer, soft drinks, bubbly, water etc."
               },
               "where": "Hjortkullen"
             }
@@ -470,8 +470,8 @@
             {
               "time": "21.00",
               "what": {
-                "sv": "Logdans som övergår i fest – bar med öl, läsk, bubbel, vatten m.m.",
-                "en": "Barn dance that turns into a party – bar with beer, soft drinks, bubbly, water etc."
+                "sv": "Logdans som sedan övergår till fest – bar med öl, läsk, bubbel, vatten m.m.",
+                "en": "Barn dance that later turns into a party – bar with beer, soft drinks, bubbly, water etc."
               },
               "where": "Hjortkullen"
             }
