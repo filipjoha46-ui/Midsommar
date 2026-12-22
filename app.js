@@ -65,7 +65,7 @@ function renderAbout() {
     ${head(M.kicker, M.title)}
     ${M.sections
       .map(
-        (s) => `<div class="menu-sec"><h4>${escapeHtml(tr(s.heading))}</h4><ul>${s.items
+        (s) => `<div class="menu-sec">${s.heading ? `<h4>${escapeHtml(tr(s.heading))}</h4>` : ""}<ul>${s.items
           .map((i) => `<li>${escapeHtml(tr(i))}</li>`)
           .join("")}</ul>${s.note ? `<p class="menu-note">${escapeHtml(tr(s.note))}</p>` : ""}</div>`
       )
